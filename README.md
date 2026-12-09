@@ -1,10 +1,10 @@
-# Improved Spherical Codes (`v1.0.0`: 81 KKT-Optimal Records + 162 Lean 4.36.0 Kernel Certificates)
+# Improved Spherical Codes (`v1.0.1`: 81 KKT-Optimal Records + 162 Lean 4.36.0 Kernel Certificates)
 
 [![Data License: CC0-1.0](https://img.shields.io/badge/Data%20%26%20Proofs-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
-**Release:** `v1.0.0` (December 9, 2026) · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
+**Release:** `v1.0.1` (December 9, 2026) · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
 
 ---
 
@@ -27,10 +27,10 @@ Every single one of the **81 KKT upload-ready codes** is backed by:
 | :---: | :---: | :---: | :---: | :--- |
 | **`8`** | **26** | `N = 256..547` | **`-0.004732`** | `(8, 547)`: `0.659304045385 → 0.654572326962` |
 | **`12`** | **8** | `N = 282..289` | **`-0.012016`** | `(12, 282)`: `0.400000000000 → 0.387983647016` |
-| **`16`** | **1** | `N = 118..118` | **`-0.000000`** | `(16, 118)`: `0.192449782089 → 0.192449659898` |
+| **`16`** | **1** | `N = 118..118` | **`-1.22e-07`** | `(16, 118)`: `0.192449782089 → 0.192449659898` |
 | **`17`** | **2** | `N = 321..322` | **`-0.000336`** | `(17, 322)`: `0.286261358959 → 0.285925449186` |
 | **`18`** | **15** | `N = 117..213` | **`-0.000114`** | `(18, 134)`: `0.190522957295 → 0.190408776552` |
-| **`21`** | **1** | `N = 124..124` | **`-0.000000`** | `(21, 124)`: `0.140274068822 → 0.140274066883` |
+| **`21`** | **1** | `N = 124..124` | **`-1.94e-09`** | `(21, 124)`: `0.140274068822 → 0.140274066883` |
 | **`24`** | **22** | `N = 111..145` | **`-0.001153`** | `(24, 111)`: `0.108793243096 → 0.107639869741` |
 | **`25`** | **3** | `N = 197..199` | **`-0.001635`** | `(25, 197)`: `0.151215950898 → 0.149581078550` |
 | **`31`** | **3** | `N = 91..93` | **`-0.000181`** | `(31, 91)`: `0.069800653206 → 0.069619206264` |
@@ -62,7 +62,7 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 | `(8, 517)` | [`spherical_8_517.txt`](codes/kkt_upload_ready/spherical_8_517.txt) | `0.648311468509` | **`0.647959140079`** | **`-0.000352328`** | `2.13e-09` | [`Pos`](lean/SphericalCert_d8_N517.lean) / [`Neg`](lean/SphericalCert_d8_N517_Neg.lean) |
 | `(8, 518)` | [`spherical_8_518.txt`](codes/kkt_upload_ready/spherical_8_518.txt) | `0.648311468509` | **`0.648142693470`** | **`-0.000168775`** | `9.36e-12` | [`Pos`](lean/SphericalCert_d8_N518.lean) / [`Neg`](lean/SphericalCert_d8_N518_Neg.lean) |
 | `(8, 519)` | [`spherical_8_519.txt`](codes/kkt_upload_ready/spherical_8_519.txt) | `0.648643660245` | **`0.648340009883`** | **`-0.000303650`** | `1.86e-13` | [`Pos`](lean/SphericalCert_d8_N519.lean) / [`Neg`](lean/SphericalCert_d8_N519_Neg.lean) |
-| `(8, 520)` | [`spherical_8_520.txt`](codes/kkt_upload_ready/spherical_8_520.txt) | `0.648643660245` | **`0.648643660244`** | **`-0.000000000`** | `9.99e-13` | [`Pos`](lean/SphericalCert_d8_N520.lean) / [`Neg`](lean/SphericalCert_d8_N520_Neg.lean) |
+| `(8, 520)` | [`spherical_8_520.txt`](codes/kkt_upload_ready/spherical_8_520.txt) | `0.648643660245` | **`0.648643660244`** | **`-1.00e-12`** | `9.99e-13` | [`Pos`](lean/SphericalCert_d8_N520.lean) / [`Neg`](lean/SphericalCert_d8_N520_Neg.lean) |
 | `(8, 521)` | [`spherical_8_521.txt`](codes/kkt_upload_ready/spherical_8_521.txt) | `0.650503509711` | **`0.650495864424`** | **`-0.000007645`** | `3.64e-09` | [`Pos`](lean/SphericalCert_d8_N521.lean) / [`Neg`](lean/SphericalCert_d8_N521_Neg.lean) |
 | `(8, 524)` | [`spherical_8_524.txt`](codes/kkt_upload_ready/spherical_8_524.txt) | `0.652138238197` | **`0.650900715056`** | **`-0.001237523`** | `5.60e-08` | [`Pos`](lean/SphericalCert_d8_N524.lean) / [`Neg`](lean/SphericalCert_d8_N524_Neg.lean) |
 | `(8, 528)` | [`spherical_8_528.txt`](codes/kkt_upload_ready/spherical_8_528.txt) | `0.652152511442` | **`0.651231608354`** | **`-0.000920903`** | `1.71e-11` | [`Pos`](lean/SphericalCert_d8_N528.lean) / [`Neg`](lean/SphericalCert_d8_N528_Neg.lean) |
@@ -101,7 +101,7 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 | `(18, 129)` | [`spherical_18_129.txt`](codes/kkt_upload_ready/spherical_18_129.txt) | `0.187383575141` | **`0.187380784030`** | **`-0.000002791`** | `6.39e-12` | [`Pos`](lean/SphericalCert_d18_N129.lean) / [`Neg`](lean/SphericalCert_d18_N129_Neg.lean) |
 | `(18, 131)` | [`spherical_18_131.txt`](codes/kkt_upload_ready/spherical_18_131.txt) | `0.188163537804` | **`0.188163262562`** | **`-0.000000275`** | `1.22e-08` | [`Pos`](lean/SphericalCert_d18_N131.lean) / [`Neg`](lean/SphericalCert_d18_N131_Neg.lean) |
 | `(18, 132)` | [`spherical_18_132.txt`](codes/kkt_upload_ready/spherical_18_132.txt) | `0.188283337066` | **`0.188283203298`** | **`-0.000000134`** | `3.90e-11` | [`Pos`](lean/SphericalCert_d18_N132.lean) / [`Neg`](lean/SphericalCert_d18_N132_Neg.lean) |
-| `(18, 133)` | [`spherical_18_133.txt`](codes/kkt_upload_ready/spherical_18_133.txt) | `0.190084363481` | **`0.190084363427`** | **`-0.000000000`** | `1.19e-11` | [`Pos`](lean/SphericalCert_d18_N133.lean) / [`Neg`](lean/SphericalCert_d18_N133_Neg.lean) |
+| `(18, 133)` | [`spherical_18_133.txt`](codes/kkt_upload_ready/spherical_18_133.txt) | `0.190084363481` | **`0.190084363427`** | **`-5.40e-11`** | `1.19e-11` | [`Pos`](lean/SphericalCert_d18_N133.lean) / [`Neg`](lean/SphericalCert_d18_N133_Neg.lean) |
 | `(18, 134)` | [`spherical_18_134.txt`](codes/kkt_upload_ready/spherical_18_134.txt) | `0.190522957295` | **`0.190408776552`** | **`-0.000114181`** | `4.48e-09` | [`Pos`](lean/SphericalCert_d18_N134.lean) / [`Neg`](lean/SphericalCert_d18_N134_Neg.lean) |
 | `(18, 135)` | [`spherical_18_135.txt`](codes/kkt_upload_ready/spherical_18_135.txt) | `0.190522957295` | **`0.190419662186`** | **`-0.000103295`** | `8.65e-10` | [`Pos`](lean/SphericalCert_d18_N135.lean) / [`Neg`](lean/SphericalCert_d18_N135_Neg.lean) |
 | `(18, 136)` | [`spherical_18_136.txt`](codes/kkt_upload_ready/spherical_18_136.txt) | `0.190522957295` | **`0.190490187478`** | **`-0.000032770`** | `1.74e-09` | [`Pos`](lean/SphericalCert_d18_N136.lean) / [`Neg`](lean/SphericalCert_d18_N136_Neg.lean) |
