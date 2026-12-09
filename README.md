@@ -1,5 +1,7 @@
 # Improved Spherical Codes (`v1.0.1`: 81 KKT-Optimal Records + 162 Lean 4.36.0 Kernel Certificates)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025971.svg)](https://doi.org/10.5281/zenodo.25025971) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025972`](https://doi.org/10.5281/zenodo.25025972) *(Concept: [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971))*
+
 [![Data License: CC0-1.0](https://img.shields.io/badge/Data%20%26%20Proofs-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 

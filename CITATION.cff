@@ -4,6 +4,14 @@ type: dataset
 title: "Eighty-One KKT-Optimal Improved Spherical Codes Across 9 Dimensions with 162 Lean 4.36.0 Kernel Certificates"
 version: "1.0.1"
 date-released: "2026-12-09"
+doi: "10.5281/zenodo.25025972"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25025972"
+    description: "Zenodo archival DOI for v1.0.1"
+  - type: doi
+    value: "10.5281/zenodo.25025971"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: CC0-1.0
 repository-code: "https://github.com/inSeas0n/spherical-codes-records"
 url: "https://jordanendres.com/records#spherical-codes"
