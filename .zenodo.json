@@ -30,7 +30,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://jordanendres.com/records/spherical-codes",
+      "identifier": "https://jordanendres.com/records#spherical-codes",
       "relation": "isDocumentedBy",
       "scheme": "url"
     }

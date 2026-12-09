@@ -6,7 +6,7 @@ version: "1.0.0"
 date-released: "2026-12-09"
 license: CC0-1.0
 repository-code: "https://github.com/inSeas0n/spherical-codes-records"
-url: "https://jordanendres.com/records/spherical-codes"
+url: "https://jordanendres.com/records#spherical-codes"
 authors:
   - family-names: "Endres"
     given-names: "Jordan D."
