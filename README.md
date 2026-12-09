@@ -1,12 +1,34 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Improved Spherical Codes (v1.0.1: 81 KKT-Optimal Records + 162 Lean 4.36.0 Kernel Certificates)" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/inSeas0n/spherical-codes-records/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/inSeas0n/spherical-codes-records?style=flat-square&color=01ad57&label=Release" alt="Release v1.0.1"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025972"><img src="https://img.shields.io/badge/v1.0.1_DOI-10.5281%2Fzenodo.25025972-01ad57?style=flat-square" alt="v1.0.1 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025971"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025971-5c6370?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://github.com/inSeas0n/spherical-codes-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/spherical-codes-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Spherical Codes & Lean 4.36.0 Proofs"></a>
+  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Data_%26_Proofs-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
+  <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://jordanendres.com/records#spherical-codes"><img src="https://img.shields.io/badge/Interactive_Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
+</p>
+
 # Improved Spherical Codes (`v1.0.1`: 81 KKT-Optimal Records + 162 Lean 4.36.0 Kernel Certificates)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025971.svg)](https://doi.org/10.5281/zenodo.25025971) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025972`](https://doi.org/10.5281/zenodo.25025972) *(Concept: [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971))*
+**Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`)<br>
+**Release:** `v1.0.1` (December 9, 2026) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025972`](https://doi.org/10.5281/zenodo.25025972) *(Concept: [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971))* · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
 
-[![Data License: CC0-1.0](https://img.shields.io/badge/Data%20%26%20Proofs-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
-[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
-
-**Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
-**Release:** `v1.0.1` (December 9, 2026) · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dims-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dims-chart-light.svg">
+    <img alt="81 KKT upload-ready spherical codes across 9 dimensions and peak pairwise cosine gains" src="assets/dims-chart-light.svg" width="100%">
+  </picture>
+</p>
 
 ---
 
@@ -53,6 +75,9 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 ---
 
 ## Complete Catalog of 81 KKT Upload-Ready Records
+
+<details>
+<summary><strong>Expand Complete 81-Record KKT Upload-Ready Catalog (All 9 Dimensions &amp; 162 Lean 4.36.0 Proofs)</strong></summary>
 
 | `(D, N)` | File | Baseline `ceil12` | **New `ceil12` (Exact)** | **Improvement** | KKT Res | Lean 4.36.0 |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -137,6 +162,8 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 | `(31, 91)` | [`spherical_31_91.txt`](codes/kkt_upload_ready/spherical_31_91.txt) | `0.069800653206` | **`0.069619206264`** | **`-0.000181447`** | `2.94e-12` | [`Pos`](lean/SphericalCert_d31_N91.lean) / [`Neg`](lean/SphericalCert_d31_N91_Neg.lean) |
 | `(31, 92)` | [`spherical_31_92.txt`](codes/kkt_upload_ready/spherical_31_92.txt) | `0.069800653206` | **`0.069701322279`** | **`-0.000099331`** | `2.06e-12` | [`Pos`](lean/SphericalCert_d31_N92.lean) / [`Neg`](lean/SphericalCert_d31_N92_Neg.lean) |
 | `(31, 93)` | [`spherical_31_93.txt`](codes/kkt_upload_ready/spherical_31_93.txt) | `0.069800653206` | **`0.069769494475`** | **`-0.000031159`** | `8.93e-10` | [`Pos`](lean/SphericalCert_d31_N93.lean) / [`Neg`](lean/SphericalCert_d31_N93_Neg.lean) |
+
+</details>
 
 ---
 
