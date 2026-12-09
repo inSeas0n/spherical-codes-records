@@ -1,0 +1,38 @@
+{
+  "title": "Eighty-One KKT-Optimal Improved Spherical Codes Across 9 Dimensions with 162 Lean 4.36.0 Kernel Certificates",
+  "description": "Archival v1.0.0 public-domain (CC0-1.0) dataset and machine-checked Lean 4.36.0 formal proofs for 81 KKT-optimal (kkt_res <= 7.66e-8) improved spherical codes across 9 dimensions (D = 8, 12, 16, 17, 18, 21, 24, 25, 31) strictly surpassing the pinned December 9, 2026 spherical-codes.org baseline (SHA-256 03550a3bc54fe29bd1074b53f2453d67f3bb9cdbaeaea30a617a57d22abd431b), plus 63 additional non-redundant tier-2 archival codes (144 non-redundant total). Every KKT upload-ready code is certified by a standalone Init-only Pure-Nat Lean 4.36.0 positive witness certificate and a companion 1-ULP tight negative soundness gate (162 Lean 4.36.0 proofs total, zero sorryAx, zero native_decide, zero Classical.choice), together with a zero-dependency exact rational Python verifier and SHA256SUMS.txt. Coordinates, tables, and formal certificates are dedicated to the public domain under CC0-1.0; verification scripts are MIT-licensed.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC0-1.0",
+  "creators": [
+    {
+      "name": "Endres, Jordan D."
+    }
+  ],
+  "keywords": [
+    "spherical codes",
+    "sphere packing",
+    "discrete geometry",
+    "Tammes problem",
+    "Lean 4",
+    "formal verification",
+    "KKT optimality"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://spherical-codes.org/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hdl.handle.net/1721.1/153543",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com/records/spherical-codes",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

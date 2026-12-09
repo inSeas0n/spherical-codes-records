@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these spherical codes or Lean 4 certificates, please cite this dataset."
+type: dataset
+title: "Eighty-One KKT-Optimal Improved Spherical Codes Across 9 Dimensions with 162 Lean 4.36.0 Kernel Certificates"
+version: "1.0.0"
+date-released: "2026-12-09"
+license: CC0-1.0
+repository-code: "https://github.com/inSeas0n/spherical-codes-records"
+url: "https://jordanendres.com/records/spherical-codes"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    website: "https://jordanendres.com"
+keywords:
+  - spherical-codes
+  - discrete-geometry
+  - packing
+  - lean4
+  - formal-verification
+  - kkt-optimality
