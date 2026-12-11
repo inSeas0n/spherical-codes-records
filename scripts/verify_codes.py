@@ -40,12 +40,15 @@ def parse_baseline(path: Path) -> dict[tuple[int, int], int]:
             continue
         d, n = int(parts[0]), int(parts[1])
         val = parts[2]
-        if "." in val:
-            whole, frac = val.split(".", 1)
+        neg = val.startswith("-")
+        uval = val.lstrip("+-")
+        if "." in uval:
+            whole, frac = uval.split(".", 1)
             frac = (frac + "0" * 12)[:12]
-            c12 = int(whole) * CERT_Q + int(frac)
+            mag = int(whole) * CERT_Q + int(frac)
         else:
-            c12 = int(val) * CERT_Q
+            mag = int(uval) * CERT_Q
+        c12 = -mag if neg else mag
         raw.setdefault(d, []).append((n, c12))
     env: dict[tuple[int, int], int] = {}
     for d, items in raw.items():
@@ -67,6 +70,8 @@ def parse_baseline(path: Path) -> dict[tuple[int, int], int]:
 
 def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
     """Compute exact rational ceiling at 10^-12 of max_{i<j} <x_i,x_j>/(||x_i||*||x_j||) and max |norm^2 - 1|."""
+    if n < 2:
+        raise ValueError(f"{path}: expected n >= 2 vectors, got {n}")
     lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     if len(lines) != n:
         raise ValueError(f"{path}: expected {n} rows, got {len(lines)}")
@@ -104,6 +109,7 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
     fnorms = [sum(x * x for x in row) for row in fracs]
     if any(ns <= 0 for ns in fnorms):
         raise ValueError(f"{path}: zero vector detected")
+    best_sign: int | None = None
     best_num, best_den = 0, 1
     thresh = max_cos_f - 1e-6
     for i in range(n):
@@ -114,15 +120,40 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
             if dot_f / (ni * norms_f[j]) >= thresh:
                 dot_q = sum(a * b for a, b in zip(fi, fracs[j], strict=True))
                 if dot_q > 0:
+                    s = 1
                     ratio_sq = (dot_q * dot_q) / (fni * fnorms[j])
-                    if ratio_sq.numerator * best_den > best_num * ratio_sq.denominator:
-                        best_num, best_den = ratio_sq.numerator, ratio_sq.denominator
+                    num, den = ratio_sq.numerator, ratio_sq.denominator
+                elif dot_q < 0:
+                    s = -1
+                    ratio_sq = (dot_q * dot_q) / (fni * fnorms[j])
+                    num, den = ratio_sq.numerator, ratio_sq.denominator
+                else:
+                    s, num, den = 0, 0, 1
+                is_better = (
+                    best_sign is None
+                    or s > best_sign
+                    or (s == best_sign == 1 and num * best_den > best_num * den)
+                    or (s == best_sign == -1 and num * best_den < best_num * den)
+                )
+                if is_better:
+                    best_sign, best_num, best_den = s, num, den
 
-    # Exact integer ceiling of sqrt(best_num / best_den) * 10^12
-    c12 = math.isqrt((best_num * CERT_Q * CERT_Q) // best_den)
-    while c12 * c12 * best_den < best_num * CERT_Q * CERT_Q:
-        c12 += 1
-    return c12, max_norm_err
+    if best_sign is None or best_sign == 0:
+        return 0, max_norm_err
+    if best_sign > 0:
+        # Exact integer ceiling of +sqrt(best_num / best_den) * 10^12
+        c12 = math.isqrt((best_num * CERT_Q * CERT_Q) // best_den)
+        while c12 * c12 * best_den < best_num * CERT_Q * CERT_Q:
+            c12 += 1
+        return c12, max_norm_err
+    # best_sign < 0: exact integer ceiling of -sqrt(best_num / best_den) * 10^12
+    # equals -floor(sqrt(best_num / best_den) * 10^12)
+    m = math.isqrt((best_num * CERT_Q * CERT_Q) // best_den)
+    while (m + 1) * (m + 1) * best_den <= best_num * CERT_Q * CERT_Q:
+        m += 1
+    while m * m * best_den > best_num * CERT_Q * CERT_Q:
+        m -= 1
+    return -m, max_norm_err
 
 
 def check_lean_file(path: Path, expect_fail: bool) -> tuple[str, bool, float, str]:
@@ -156,14 +187,16 @@ def check_lean_file(path: Path, expect_fail: bool) -> tuple[str, bool, float, st
     return path.name, ok, dt, detail
 
 
-def check_internal_nonredundancy(by_dim_kkt: dict[int, list[tuple[int, int]]]) -> None:
-    """Verify strict same-dimension AND cross-dimension non-redundancy across all KKT records."""
-    dims_sorted = sorted(by_dim_kkt)
+def check_internal_nonredundancy(by_dim: dict[int, list[tuple[int, int]]]) -> None:
+    """Verify no duplicate (D, N) and strict same-dimension AND cross-dimension non-redundancy."""
+    dims_sorted = sorted(by_dim)
     for d in dims_sorted:
-        pairs = sorted(by_dim_kkt[d], key=lambda x: x[0])
+        pairs = sorted(by_dim[d], key=lambda x: x[0])
         for i in range(len(pairs) - 1):
             n_lo, c_lo = pairs[i]
             n_hi, c_hi = pairs[i + 1]
+            if n_lo == n_hi:
+                raise AssertionError(f"Duplicate (D, N) entry in D={d}: N={n_lo} ({c_lo}, {c_hi})")
             if not (c_lo < c_hi):
                 raise AssertionError(
                     f"Internal redundancy in D={d}: N={n_lo} ({c_lo}) >= N={n_hi} ({c_hi})"
@@ -172,7 +205,7 @@ def check_internal_nonredundancy(by_dim_kkt: dict[int, list[tuple[int, int]]]) -
             if dp >= d:
                 continue
             for n_hi, c_hi in pairs:
-                for n_lo, c_lo in by_dim_kkt[dp]:
+                for n_lo, c_lo in by_dim[dp]:
                     if n_lo >= n_hi and c_lo <= c_hi:
                         raise AssertionError(
                             f"Cross-dim redundancy: ({d},{n_hi}) ({c_hi}) dominated by ({dp},{n_lo}) ({c_lo})"
@@ -234,6 +267,7 @@ def main() -> int:
             groups.append(("tier2_nonredundant", cat["tier2_nonredundant"]))
         total_ok = 0
         by_dim_kkt: dict[int, list[tuple[int, int]]] = {}
+        by_dim_all: dict[int, list[tuple[int, int]]] = {}
         default_bdate = str(cat["baseline_date"])
         for gname, rows in groups:
             t0 = time.perf_counter()
@@ -253,11 +287,16 @@ def main() -> int:
                     assert (ROOT / r["lean_pos"]).is_file(), f"Missing Lean pos cert: {r['lean_pos']}"
                     assert (ROOT / r["lean_neg"]).is_file(), f"Missing Lean neg cert: {r['lean_neg']}"
                     by_dim_kkt.setdefault(d, []).append((n, c12))
+                by_dim_all.setdefault(d, []).append((n, c12))
                 total_ok += 1
             print(f"PASS exact rational verification [{gname}]: {len(rows)}/{len(rows)} codes ({time.perf_counter()-t0:.2f}s)")
-        # Verify internal same-dim & cross-dim non-redundancy of KKT upload-ready set
+        # Verify internal same-dim & cross-dim non-redundancy across KKT and combined sets
         check_internal_nonredundancy(by_dim_kkt)
-        print(f"PASS internal non-redundancy check across {len(by_dim_kkt)} dimensions ({total_ok} codes total)")
+        check_internal_nonredundancy(by_dim_all)
+        print(
+            f"PASS internal non-redundancy check across {len(by_dim_kkt)} KKT dims / "
+            f"{len(by_dim_all)} total dims ({total_ok} codes total)"
+        )
 
     if args.check_lean:
         tasks: list[tuple[Path, bool]] = []

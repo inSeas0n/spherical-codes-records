@@ -36,7 +36,36 @@ class TestVerifyCodes(unittest.TestCase):
             c12_b, _ = vc.exact_ceil12_cos(p_bump, 3, 6)
             self.assertEqual(c12_b, 1)
 
-    def test_zero_vector_and_shape_mismatch_rejected(self) -> None:
+    def test_negative_cosine_exact_ceiling_and_baseline_sign(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # Regular tetrahedron: exact max pairwise cosine = -1/3 -> ceil(-10^12 / 3) = -333_333_333_333
+            p_tet = Path(td) / "tet.txt"
+            p_tet.write_text(
+                "1,1,1\n1,-1,-1\n-1,1,-1\n-1,-1,1\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            c12_tet, _ = vc.exact_ceil12_cos(p_tet, 3, 4)
+            self.assertEqual(c12_tet, -333_333_333_333)
+
+            # Exact antipodal pair: max pairwise cosine = -1
+            p_anti = Path(td) / "anti.txt"
+            p_anti.write_text("1,0,0\n-1,0,0\n", encoding="utf-8", newline="\n")
+            c12_anti, _ = vc.exact_ceil12_cos(p_anti, 3, 2)
+            self.assertEqual(c12_anti, -1_000_000_000_000)
+
+            # Negative baseline parsing must preserve minus sign on -0.xxx
+            p_base = Path(td) / "neg_plain.txt"
+            p_base.write_text(
+                "3,4,-0.333333333333\n3,6,0.000000000000\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            env = vc.parse_baseline(p_base)
+            self.assertEqual(env[(3, 4)], -333_333_333_333)
+            self.assertEqual(env[(3, 6)], 0)
+
+    def test_zero_vector_nan_and_shape_mismatch_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             p_zero = Path(td) / "zero.txt"
             p_zero.write_text("0,0,0\n1,0,0\n", encoding="utf-8", newline="\n")
@@ -48,6 +77,16 @@ class TestVerifyCodes(unittest.TestCase):
 
             with self.assertRaises(ValueError):
                 vc.exact_ceil12_cos(p_zero, 4, 2)
+
+            p_nan = Path(td) / "nan.txt"
+            p_nan.write_text("nan,0,0\n1,0,0\n", encoding="utf-8", newline="\n")
+            with self.assertRaises(ValueError):
+                vc.exact_ceil12_cos(p_nan, 3, 2)
+
+            p_one = Path(td) / "one.txt"
+            p_one.write_text("1,0,0\n", encoding="utf-8", newline="\n")
+            with self.assertRaises(ValueError):
+                vc.exact_ceil12_cos(p_one, 3, 1)
 
     def test_parse_baseline_monotone_and_gap_fill(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -75,6 +114,10 @@ class TestVerifyCodes(unittest.TestCase):
         # Cross-dim dominance (lower D has >= N and <= cosine)
         with self.assertRaises(AssertionError):
             vc.check_internal_nonredundancy({8: [(200, 400)], 10: [(190, 426)]})
+
+        # Duplicate (D, N) rejected
+        with self.assertRaises(AssertionError):
+            vc.check_internal_nonredundancy({8: [(398, 618), (398, 619)]})
 
     def test_forbidden_lean_token_hygiene(self) -> None:
         with tempfile.TemporaryDirectory() as td:
