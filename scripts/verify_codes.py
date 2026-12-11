@@ -74,7 +74,6 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
     vecs_f: list[list[float]] = []
     max_norm_err = 0.0
     # Use float64 fast exact prefilter + exact Fraction verification on top pairs (and full exact check via int)
-    max_dec = 0
     rows_tok: list[list[str]] = []
     for ln in lines:
         toks = [t.strip() for t in ln.split(",")]
@@ -89,6 +88,8 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
     # Exact rational evaluation of maximum positive inner product via Fraction
     # Fast exact lower/upper prefilter: any pair with float cos < max_cos_f - 1e-9 cannot achieve maximum
     norms_f = [math.sqrt(sum(v * v for v in row)) for row in vecs_f]
+    if any(nf <= 0.0 or not math.isfinite(nf) for nf in norms_f):
+        raise ValueError(f"{path}: zero or non-finite vector detected")
     max_cos_f = -2.0
     for i in range(n):
         vi, ni = vecs_f[i], norms_f[i]
@@ -96,8 +97,7 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
             vj = vecs_f[j]
             dot = sum(a * b for a, b in zip(vi, vj, strict=True))
             c = dot / (ni * norms_f[j])
-            if c > max_cos_f:
-                max_cos_f = c
+            max_cos_f = max(max_cos_f, c)
 
     # Exact Fraction verification of all pairs within 1e-6 of max_cos_f
     fracs = [[Fraction(t) for t in row] for row in rows_tok]
@@ -128,21 +128,60 @@ def exact_ceil12_cos(path: Path, d: int, n: int) -> tuple[int, float]:
 def check_lean_file(path: Path, expect_fail: bool) -> tuple[str, bool, float, str]:
     src = path.read_text(encoding="utf-8")
     # Strip block comments /- ... -/ and line comments -- ... before hygiene check
-    cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    cleaned = re.sub(r"/-.*?-/", "", src, flags=re.DOTALL)
     cleaned = re.sub(r"--[^\n]*", "", cleaned)
     m = FORBIDDEN_LEAN.search(cleaned)
     if m:
         return path.name, False, 0.0, f"Forbidden Lean token: {m.group(1)}"
     t0 = time.perf_counter()
-    proc = subprocess.run(["lean", str(path)], capture_output=True, text=True)
+    proc = subprocess.run(
+        ["lean", "-D", "warningAsError=true", "-D", "warn.sorry=true", str(path)],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
     dt = time.perf_counter() - t0
-    ok = (proc.returncode != 0) if expect_fail else (proc.returncode == 0)
-    detail = "" if ok else f"rc={proc.returncode} stderr={proc.stderr.strip()[:200]}"
+    combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    if expect_fail:
+        ok = (
+            proc.returncode != 0
+            and "checkAllNatPairs witnessShifted = true" in combined
+            and "is false" in combined
+        )
+        detail = "" if ok else f"expected decide false on checkAllNatPairs, got rc={proc.returncode} out={combined.strip()[:220]}"
+    else:
+        bad_axioms = [tok for tok in ("sorryAx", "Classical.choice", "Lean.ofReduceBool") if tok in combined]
+        ok = proc.returncode == 0 and not bad_axioms
+        detail = "" if ok else f"rc={proc.returncode} bad_axioms={bad_axioms} out={combined.strip()[:220]}"
     return path.name, ok, dt, detail
+
+
+def check_internal_nonredundancy(by_dim_kkt: dict[int, list[tuple[int, int]]]) -> None:
+    """Verify strict same-dimension AND cross-dimension non-redundancy across all KKT records."""
+    dims_sorted = sorted(by_dim_kkt)
+    for d in dims_sorted:
+        pairs = sorted(by_dim_kkt[d], key=lambda x: x[0])
+        for i in range(len(pairs) - 1):
+            n_lo, c_lo = pairs[i]
+            n_hi, c_hi = pairs[i + 1]
+            if not (c_lo < c_hi):
+                raise AssertionError(
+                    f"Internal redundancy in D={d}: N={n_lo} ({c_lo}) >= N={n_hi} ({c_hi})"
+                )
+        for dp in dims_sorted:
+            if dp >= d:
+                continue
+            for n_hi, c_hi in pairs:
+                for n_lo, c_lo in by_dim_kkt[dp]:
+                    if n_lo >= n_hi and c_lo <= c_hi:
+                        raise AssertionError(
+                            f"Cross-dim redundancy: ({d},{n_hi}) ({c_hi}) dominated by ({dp},{n_lo}) ({c_lo})"
+                        )
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--catalog", type=str, default="data/catalog_v1.1.0.json")
     ap.add_argument("--check-sha256", action="store_true")
     ap.add_argument("--check-lean", action="store_true")
     ap.add_argument("--skip-codes", action="store_true")
@@ -151,20 +190,37 @@ def main() -> int:
     ap.add_argument("--shard", type=str, default=None, help="k/M shard for CI Lean verification")
     args = ap.parse_args()
 
-    cat = json.loads((ROOT / "data/catalog_v1.0.0.json").read_text(encoding="utf-8"))
-    base_path = ROOT / cat["baseline_snapshot"]
-    base_sha = sha256_file(base_path)
-    assert base_sha == cat["baseline_sha256"], f"Baseline SHA mismatch: {base_sha} != {cat['baseline_sha256']}"
-    env = parse_baseline(base_path)
+    cat = json.loads((ROOT / args.catalog).read_text(encoding="utf-8"))
+    baselines_meta = cat.get("baselines") or {
+        cat["baseline_date"]: {
+            "path": cat["baseline_snapshot"],
+            "sha256": cat["baseline_sha256"],
+        }
+    }
+    envs_by_date: dict[str, dict[tuple[int, int], int]] = {}
+    for bdate, binfo in baselines_meta.items():
+        base_path = ROOT / binfo["path"]
+        base_sha = sha256_file(base_path)
+        assert base_sha == binfo["sha256"], f"Baseline SHA mismatch ({bdate}): {base_sha} != {binfo['sha256']}"
+        envs_by_date[bdate] = parse_baseline(base_path)
 
     if args.check_sha256:
         sums_path = ROOT / "SHA256SUMS.txt"
         assert sums_path.exists(), "SHA256SUMS.txt missing"
+        raw_sums = sums_path.read_bytes()
+        if b"\r" in raw_sums:
+            print("FAIL SHA256SUMS.txt contains CRLF; LF-only required", file=sys.stderr)
+            return 1
         checked = 0
-        for ln in sums_path.read_text(encoding="utf-8").splitlines():
+        seen: set[str] = set()
+        for ln in raw_sums.decode("utf-8").splitlines():
             if not ln.strip():
                 continue
             expected, rel = ln.split("  ", 1)
+            if rel in seen:
+                print(f"FAIL SHA256: duplicate entry {rel}", file=sys.stderr)
+                return 1
+            seen.add(rel)
             actual = sha256_file(ROOT / rel)
             if actual != expected:
                 print(f"FAIL SHA256: {rel}: {actual} != {expected}", file=sys.stderr)
@@ -178,6 +234,7 @@ def main() -> int:
             groups.append(("tier2_nonredundant", cat["tier2_nonredundant"]))
         total_ok = 0
         by_dim_kkt: dict[int, list[tuple[int, int]]] = {}
+        default_bdate = str(cat["baseline_date"])
         for gname, rows in groups:
             t0 = time.perf_counter()
             for r in rows:
@@ -185,22 +242,21 @@ def main() -> int:
                 fp = ROOT / r["file"]
                 assert sha256_file(fp) == r["sha256"], f"Catalog SHA mismatch for {r['file']}"
                 c12, norm_err = exact_ceil12_cos(fp, d, n)
+                bdate = str(r.get("baseline_date", default_bdate))
+                env = envs_by_date[bdate]
                 base_c12 = env[(d, n)]
                 assert base_c12 == r["env_ceil12_int"], f"Baseline mismatch ({d},{n}): {base_c12} != {r['env_ceil12_int']}"
                 assert c12 == r["our_ceil12_int"], f"Exact ceil12 mismatch ({d},{n}): {c12} != {r['our_ceil12_int']}"
                 assert c12 < base_c12, f"Not strictly beating baseline ({d},{n}): {c12} >= {base_c12}"
                 assert norm_err < 1e-13, f"Norm error too large ({d},{n}): {norm_err}"
                 if gname == "kkt_upload_ready":
+                    assert (ROOT / r["lean_pos"]).is_file(), f"Missing Lean pos cert: {r['lean_pos']}"
+                    assert (ROOT / r["lean_neg"]).is_file(), f"Missing Lean neg cert: {r['lean_neg']}"
                     by_dim_kkt.setdefault(d, []).append((n, c12))
                 total_ok += 1
             print(f"PASS exact rational verification [{gname}]: {len(rows)}/{len(rows)} codes ({time.perf_counter()-t0:.2f}s)")
-        # Verify internal non-redundancy of KKT upload-ready set
-        for d, pairs in by_dim_kkt.items():
-            pairs.sort(key=lambda x: x[0])
-            for i in range(len(pairs) - 1):
-                n_lo, c_lo = pairs[i]
-                n_hi, c_hi = pairs[i + 1]
-                assert c_lo < c_hi, f"Internal redundancy in D={d}: N={n_lo} ({c_lo}) >= N={n_hi} ({c_hi})"
+        # Verify internal same-dim & cross-dim non-redundancy of KKT upload-ready set
+        check_internal_nonredundancy(by_dim_kkt)
         print(f"PASS internal non-redundancy check across {len(by_dim_kkt)} dimensions ({total_ok} codes total)")
 
     if args.check_lean:
@@ -217,7 +273,7 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=args.jobs) as ex:
             futs = [ex.submit(check_lean_file, p, neg) for p, neg in tasks]
             for fut in as_completed(futs):
-                name, ok, dt, detail = fut.result()
+                name, ok, _dt, detail = fut.result()
                 if not ok:
                     failed.append((name, detail))
         dt_all = time.perf_counter() - t0

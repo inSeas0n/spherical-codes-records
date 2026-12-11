@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Exact rational, baseline, non-redundancy, and SHA-256 verification
         run: python3 scripts/verify_codes.py --check-sha256
+      - name: Unit & negative-control test suite
+        run: python3 -m unittest discover -s tests -v
 
   lean-kernel-audit:
     runs-on: ubuntu-latest

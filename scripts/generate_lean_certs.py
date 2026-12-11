@@ -4,7 +4,7 @@
 
 Generates Pure-Nat Shifted-Vector positive (`SphericalCert_d{D}_N{N}.lean`) and
 1-ULP tight negative (`SphericalCert_d{D}_N{N}_Neg.lean`) certificates for every
-KKT upload-ready spherical code in `data/catalog_v1.0.0.json`.
+KKT upload-ready spherical code in `data/catalog_v1.1.0.json`.
 
 Architecture (ZERO Mathlib, ZERO sorryAx, ZERO native_decide, ZERO Classical.choice):
   - Fixed-arity unrolled `structure ShiftedVec` with `x0..x{D-1} : Nat`, `coordSum : Nat`,
@@ -84,6 +84,7 @@ def render_spherical_lean(
     cert_p: int,
     baseline_ceil12: int,
     neg: bool = False,
+    baseline_date: str = "2026-12-09",
 ) -> str:
     p_use = cert_p - 1 if neg else cert_p
     shifted = [[x + scale for x in row] for row in W]
@@ -120,7 +121,7 @@ def render_spherical_lean(
   {mode_banner}
   Exact Integer-Coordinate Witness: w_i = round(v_i * {scale}), shifted u_i = w_i + {scale} >= 0.
   Certified Exact Cosine Bound: max_{{i<j}} <w_i, w_j> / (||w_i|| ||w_j||) < {cert_p} / {CERT_Q} = {bound_str}
-  Pinned spherical-codes.org 2026-12-09 Envelope: {baseline_ceil12} / {CERT_Q} = {baseline_ceil12 / CERT_Q:.12f}
+  Pinned spherical-codes.org {baseline_date} Envelope: {baseline_ceil12} / {CERT_Q} = {baseline_ceil12 / CERT_Q:.12f}
   ZERO Mathlib, ZERO sorryAx, ZERO native_decide, ZERO Classical.choice!
 -/
 
@@ -373,7 +374,7 @@ theorem witness_pairwise_dot_bound :
   rw [hnormi, hnormj]
   exact hres
 
-/-- Strict 12-digit ceiling improvement over the pinned 2026-12-09 spherical-codes.org envelope. -/
+/-- Strict 12-digit ceiling improvement over the pinned {baseline_date} spherical-codes.org envelope. -/
 theorem bound_beats_baseline : certP < baselineCeil12 := by decide
 
 #print axioms witness_count
@@ -386,6 +387,7 @@ theorem bound_beats_baseline : certP < baselineCeil12 := by decide
 def _generate_one(entry: dict) -> dict:
     D, N = int(entry["D"]), int(entry["N"])
     baseline_ceil12 = int(entry["env_ceil12_int"])
+    baseline_date = str(entry.get("baseline_date", "2026-12-09"))
     code_p = ROOT / entry["file"]
     vecs_q = parse_code_fractions(code_p, D, N)
     scale, W, norms, cert_p = select_scale_and_cert_p(vecs_q, baseline_ceil12)
@@ -395,8 +397,12 @@ def _generate_one(entry: dict) -> dict:
     pos_p = lean_dir / f"SphericalCert_d{D}_N{N}.lean"
     neg_p = lean_dir / f"SphericalCert_d{D}_N{N}_Neg.lean"
 
-    pos_src = render_spherical_lean(D, N, scale, W, norms, cert_p, baseline_ceil12, neg=False)
-    neg_src = render_spherical_lean(D, N, scale, W, norms, cert_p, baseline_ceil12, neg=True)
+    pos_src = render_spherical_lean(
+        D, N, scale, W, norms, cert_p, baseline_ceil12, neg=False, baseline_date=baseline_date
+    )
+    neg_src = render_spherical_lean(
+        D, N, scale, W, norms, cert_p, baseline_ceil12, neg=True, baseline_date=baseline_date
+    )
     pos_p.write_text(pos_src, encoding="utf-8", newline="\n")
     neg_p.write_text(neg_src, encoding="utf-8", newline="\n")
     return {
@@ -413,11 +419,12 @@ def _generate_one(entry: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Generate standalone Init-only Lean 4.36.0 spherical code certificates.")
+    ap.add_argument("--catalog", type=str, default="data/catalog_v1.1.0.json", help="Catalog JSON relative to repo root.")
     ap.add_argument("--filter", type=str, default=None, help="Optional comma-separated D-N pairs (e.g. 31-91,8-520).")
     ap.add_argument("--jobs", type=int, default=8, help="Parallel worker processes.")
     args = ap.parse_args()
 
-    catalog = json.loads((ROOT / "data" / "catalog_v1.0.0.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / args.catalog).read_text(encoding="utf-8"))
     entries = catalog["kkt_upload_ready"]
     if args.filter:
         wanted = {tuple(int(x) for x in tok.split("-")) for tok in args.filter.split(",") if tok.strip()}

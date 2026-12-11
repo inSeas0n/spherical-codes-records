@@ -2,9 +2,9 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "spherical-codes-records",
-  "description": "81 KKT-optimal improved spherical codes across 9 dimensions (plus 63 archival tier-2 non-redundant codes) beating spherical-codes.org, with zero-dependency exact rational Python verification and 162 standalone Init-only Lean 4.36.0 kernel certificates (81 positive + 81 1-ULP tight negative gates).",
-  "version": "1.0.1",
-  "datePublished": "2026-12-09",
+  "description": "92 KKT-optimal improved spherical codes across 13 dimensions (plus 63 archival tier-2 non-redundant codes) beating spherical-codes.org, with zero-dependency exact rational Python verification and 184 standalone Init-only Lean 4.36.0 kernel certificates (92 positive + 92 1-ULP tight negative gates).",
+  "version": "1.1.0",
+  "datePublished": "2026-12-11",
   "license": [
     "https://spdx.org/licenses/CC0-1.0",
     "https://spdx.org/licenses/MIT"
