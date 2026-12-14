@@ -234,5 +234,7 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 
 This work made use of **Gemini 4 Neon xHigh** AI assistance for optimization tooling, Lean 4 certificate generation scripting, and verification automation. All mathematical statements, exact rational checks, Lean 4.36.0 kernel proofs, and baseline comparisons were independently verified by the author.
 
+**Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+
 - **Data, Coordinates, Tables & Lean 4 Certificates (`codes/`, `baseline/`, `data/`, `lean/`):** Dedicated to the Public Domain under **CC0 1.0 Universal** — see [LICENSE-DATA-CC0](LICENSE-DATA-CC0).
 - **Verification & Generation Scripts (`scripts/`, `tests/`):** Open-source under the **MIT License** — see [LICENSE](LICENSE).
