@@ -4,7 +4,7 @@
 
 Generates Pure-Nat Shifted-Vector positive (`SphericalCert_d{D}_N{N}.lean`) and
 1-ULP tight negative (`SphericalCert_d{D}_N{N}_Neg.lean`) certificates for every
-KKT upload-ready spherical code in `data/catalog_v1.1.0.json`.
+KKT upload-ready spherical code in `data/catalog_v1.2.0.json`.
 
 Architecture (ZERO Mathlib, ZERO sorryAx, ZERO native_decide, ZERO Classical.choice):
   - Fixed-arity unrolled `structure ShiftedVec` with `x0..x{D-1} : Nat`, `coordSum : Nat`,
@@ -419,7 +419,7 @@ def _generate_one(entry: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Generate standalone Init-only Lean 4.36.0 spherical code certificates.")
-    ap.add_argument("--catalog", type=str, default="data/catalog_v1.1.0.json", help="Catalog JSON relative to repo root.")
+    ap.add_argument("--catalog", type=str, default="data/catalog_v1.2.0.json", help="Catalog JSON relative to repo root.")
     ap.add_argument("--filter", type=str, default=None, help="Optional comma-separated D-N pairs (e.g. 31-91,8-520).")
     ap.add_argument("--jobs", type=int, default=8, help="Parallel worker processes.")
     args = ap.parse_args()

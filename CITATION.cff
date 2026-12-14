@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 message: "If you use these spherical codes or Lean 4 certificates, please cite this dataset."
 type: dataset
-title: "Ninety-Two KKT-Optimal Improved Spherical Codes Across 13 Dimensions with 184 Lean 4.36.0 Kernel Certificates"
-version: "1.1.0"
-date-released: "2026-12-11"
-doi: "10.5281/zenodo.25107970"
+title: "One Hundred Five KKT-Optimal Improved Spherical Codes Across 17 Dimensions with 210 Lean 4.36.0 Kernel Certificates"
+version: "1.2.0"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25025971"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25107970"
-    description: "Zenodo archival DOI for v1.1.0 release"
   - type: doi
     value: "10.5281/zenodo.25025971"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25107970"
+    description: "Zenodo archival DOI for prior v1.1.0 release"
   - type: doi
     value: "10.5281/zenodo.25025972"
     description: "Zenodo archival DOI for prior v1.0.1 release"

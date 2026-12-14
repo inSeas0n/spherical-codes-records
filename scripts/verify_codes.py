@@ -214,7 +214,7 @@ def check_internal_nonredundancy(by_dim: dict[int, list[tuple[int, int]]]) -> No
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--catalog", type=str, default="data/catalog_v1.1.0.json")
+    ap.add_argument("--catalog", type=str, default="data/catalog_v1.2.0.json")
     ap.add_argument("--check-sha256", action="store_true")
     ap.add_argument("--check-lean", action="store_true")
     ap.add_argument("--skip-codes", action="store_true")

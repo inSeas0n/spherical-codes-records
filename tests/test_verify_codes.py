@@ -151,6 +151,27 @@ class TestVerifyCodes(unittest.TestCase):
             self.assertTrue((ROOT / r["lean_pos"]).is_file())
             self.assertTrue((ROOT / r["lean_neg"]).is_file())
 
+    def test_catalog_v1_2_0_schema_and_file_parity(self) -> None:
+        cat = json.loads((ROOT / "data/catalog_v1.2.0.json").read_text(encoding="utf-8"))
+        self.assertEqual(cat["version"], "1.2.0")
+        self.assertEqual(cat["total_kkt_upload_ready"], 105)
+        self.assertEqual(cat["total_kkt_v1_0_1"], 81)
+        self.assertEqual(cat["total_kkt_v1_1_0_new"], 11)
+        self.assertEqual(cat["total_kkt_v1_2_0_new"], 13)
+        self.assertEqual(cat["total_tier2_nonredundant"], 63)
+        self.assertEqual(cat["total_all_nonredundant"], 168)
+        self.assertEqual(len(cat["kkt_upload_ready"]), 105)
+        self.assertEqual(len(cat["dimensions"]), 17)
+        new_rows = [r for r in cat["kkt_upload_ready"] if r["release"] == "1.2.0"]
+        self.assertEqual(len(new_rows), 13)
+        for r in new_rows:
+            self.assertLessEqual(r["kkt_res"], 1e-9)
+            self.assertLessEqual(r["comp_slack"], 1e-12)
+            self.assertEqual(r["baseline_date"], "2026-12-14")
+            self.assertTrue((ROOT / r["file"]).is_file())
+            self.assertTrue((ROOT / r["lean_pos"]).is_file())
+            self.assertTrue((ROOT / r["lean_neg"]).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
