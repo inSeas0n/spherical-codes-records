@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/spherical-codes-records/releases"><img src="https://img.shields.io/badge/Release-v1.2.0-01ad57?style=flat-square" alt="Release v1.2.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.25025971"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025971-01ad57?style=flat-square" alt="Concept DOI"></a>
-  <a href="https://doi.org/10.5281/zenodo.25107970"><img src="https://img.shields.io/badge/v1.1.0_DOI-10.5281%2Fzenodo.25107970-5c6370?style=flat-square" alt="v1.1.0 DOI"></a>
+  <a href="https://github.com/inSeas0n/spherical-codes-records/releases/tag/v1.2.0"><img src="https://img.shields.io/github/v/release/inSeas0n/spherical-codes-records?style=flat-square&color=01ad57&label=Release" alt="Release v1.2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25193555"><img src="https://img.shields.io/badge/v1.2.0_DOI-10.5281%2Fzenodo.25193555-01ad57?style=flat-square" alt="v1.2.0 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025971"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025971-5c6370?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/spherical-codes-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/spherical-codes-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Spherical Codes & Lean 4.36.0 Proofs"></a>
   <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Data_%26_Proofs-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
@@ -20,7 +20,7 @@
 # Improved Spherical Codes (`v1.2.0`: 105 KKT-Optimal Records + 210 Lean 4.36.0 Kernel Certificates)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`)<br>
-**Release:** `v1.2.0` (December 14, 2026) · **Concept DOI (All Versions):** [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971) *(prior `v1.1.0`: [`10.5281/zenodo.25107970`](https://doi.org/10.5281/zenodo.25107970); prior `v1.0.1`: [`10.5281/zenodo.25025972`](https://doi.org/10.5281/zenodo.25025972))* · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
+**Release:** `v1.2.0` (December 14, 2026) · **Version `v1.2.0` DOI:** [`10.5281/zenodo.25193555`](https://doi.org/10.5281/zenodo.25193555) *(Concept: [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971); prior `v1.1.0`: [`10.5281/zenodo.25107970`](https://doi.org/10.5281/zenodo.25107970); prior `v1.0.1`: [`10.5281/zenodo.25025972`](https://doi.org/10.5281/zenodo.25025972))* · **Target Table:** [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543))
 
 <p align="center">
   <picture>

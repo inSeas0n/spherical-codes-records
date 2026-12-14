@@ -4,8 +4,11 @@ type: dataset
 title: "One Hundred Five KKT-Optimal Improved Spherical Codes Across 17 Dimensions with 210 Lean 4.36.0 Kernel Certificates"
 version: "1.2.0"
 date-released: "2026-12-14"
-doi: "10.5281/zenodo.25025971"
+doi: "10.5281/zenodo.25193555"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25193555"
+    description: "Zenodo archival DOI for v1.2.0 release"
   - type: doi
     value: "10.5281/zenodo.25025971"
     description: "Zenodo concept DOI representing all versions (latest release)"
