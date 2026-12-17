@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "One Hundred Five KKT-Optimal Improved Spherical Codes Across 17 Dimensions with 210 Lean 4.36.0 Kernel Certificates"
+  description: >-
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib, 0 Classical.choice) formalization and archival
+    v1.2.0 CC0-1.0 dataset of 105 KKT-optimal improved spherical codes across 17 dimensions
+    strictly surpassing pinned spherical-codes.org envelopes, plus 63 tier-2 non-redundant
+    codes (168 total). The Palomar Lake suite (lean/SphericalCodesRecords.lean and minimal-import
+    lean/Challenge.lean) restates and axiom-pins 12 constructive soundness, witness, baseline-beat,
+    and generalized kissing number K(12, 3/8) >= 218 threshold theorems strictly within
+    {propext, Quot.sound} over untouched lean/SphericalCert_d12_N218.lean, replayed across 5
+    independent kernels (Lean 4.36.0, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+    Accompanied by 104 companion standalone positive Pure-Nat certificates and 105 paired
+    1-ULP failing negative controls (210 standalone Lean files total), audited via
+    scripts/verify_codes.py --check-lean.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "math.OC"
+    - "cs.IT"
+    - "cs.LO"
+  msc2020:
+    - "52C17"
+    - "94B65"
+    - "68V15"
+
+sources:
+  - title: "One Hundred Five KKT-Optimal Improved Spherical Codes Across 17 Dimensions with 210 Lean 4.36.0 Kernel Certificates"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25193555"
+    type: "article"
+    location: "v1.2.0 Dataset & CC-BY-4.0 Monograph (paper/main.tex)"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    author_endorsement: "participated"
+    note: "Version v1.2.0 DOI: https://doi.org/10.5281/zenodo.25193555 (2026-12-14); Concept DOI: https://doi.org/10.5281/zenodo.25025971; author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent spherical code packing formalization in Pure-Init Lean 4.36.0
+      with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 Lake build, #guard_msgs constructive axiom pinning, standalone 210-file positive/negative kernel gates, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, optimization, proof architecture, and verification gates were directed
+    and reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from
+    Gemini 4 Neon xHigh; all Lean 4.36.0 certificates, 1-ULP negative controls, exact rational
+    Python checks, and independent external kernel replays (leanchecker-paranoid, nanoda_bin,
+    con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by,
+    or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+    Nature Portfolio.
+
+status:
+  scope: >-
+    Dual verification surface in Pure-Init Lean 4.36.0 (0 Mathlib, 0 sorryAx, 0 native_decide,
+    0 Classical.choice): (1) 5-kernel Palomar Lake suite (lean/SphericalCodesRecords.lean +
+    lean/Challenge.lean importing untouched lean/SphericalCert_d12_N218.lean) certifying the
+    v1.2.0 generalized kissing number breakthrough K(12, 3/8) >= 218 with 12 constructive
+    theorems strictly <= {propext, Quot.sound} (4/12 zero-axiom, 6/12 [propext], 2/12
+    [propext, Quot.sound]); (2) 104 companion standalone Pure-Nat exact-rational positive
+    witness certificates and 105 paired 1-ULP tight failing negative controls (210 standalone
+    Lean 4.36.0 files total across 17 dimensions), audited by scripts/verify_codes.py --check-lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo spherical-codes-records --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "dotListInt_shift"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkVecValid_sound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkAllValid_sound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkOneNatPair_sound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkAllNatPairs_sound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "nat_pair_sound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "witness_count"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "witness_all_nonzero"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "witness_pairwise_dot_bound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "bound_beats_baseline"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SphericalCodesRecords.kissing_threshold_d12_N218_lt_three_eighths"
+      file: "lean/SphericalCodesRecords.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SphericalCodesRecords.baseline_d12_N218_gt_three_eighths"
+      file: "lean/SphericalCodesRecords.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+alignment:
+  notes: >-
+    Every theorem in lean/Challenge.lean unfolds directly into primitive Lean Init Int/Nat
+    inner-product arithmetic with zero Mathlib dependencies and zero Classical.choice.
+    The D = 12, N = 218 witness is one of four v1.2.0 generalized kissing number breakthroughs
+    (K(12, 3/8) >= 218), accompanied by 104 additional standalone Pure-Nat positive certificates
+    and 105 paired 1-ULP tight negative controls.
+  statements:
+    - source: "v1.2.0 Generalized Kissing Number K(12, 3/8) >= 218 Exact Witness & Soundness"
+      declaration: "witness_pairwise_dot_bound"
+      file: "lean/SphericalCert_d12_N218.lean"
+      status: "exact"
+    - source: "v1.2.0 Rational Threshold Crossing (374827003501 / 10^12 < 3/8 < 375188838666 / 10^12)"
+      declaration: "SphericalCodesRecords.kissing_threshold_d12_N218_lt_three_eighths"
+      file: "lean/SphericalCodesRecords.lean"
+      status: "exact"
+    - source: "v1.2.0 Strict Baseline Improvement Over Pinned 2026-12-14 spherical-codes.org Envelope"
+      declaration: "bound_beats_baseline"
+      file: "lean/SphericalCert_d12_N218.lean"
+      status: "exact"

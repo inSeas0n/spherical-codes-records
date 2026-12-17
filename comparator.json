@@ -1,0 +1,51 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "SphericalCodesRecords",
+  "theorem_names": [
+    "dotListInt_shift",
+    "checkVecValid_sound",
+    "checkAllValid_sound",
+    "checkOneNatPair_sound",
+    "checkAllNatPairs_sound",
+    "nat_pair_sound",
+    "witness_count",
+    "witness_all_nonzero",
+    "witness_pairwise_dot_bound",
+    "bound_beats_baseline",
+    "SphericalCodesRecords.kissing_threshold_d12_N218_lt_three_eighths",
+    "SphericalCodesRecords.baseline_d12_N218_gt_three_eighths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "8caff70df35e708620836b401a4805d699eba534545a92eac5750c02df5f07a3",
+  "file_sha256": {
+    "lean/Challenge.lean": "03d7a1c70f08f210fcbb65705223551659e388cd4d6015e73465d4a8d3886eef",
+    "lean/SphericalCodesRecords.lean": "e803bf3e270f41ef2d00bce337a30c169923bebb9b3ba955838bb159192537a6",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "f1239b1ddebc778120eb1ba334549ee089f8d0caf0d2242393026f6db4f9c453",
+    "lean/lake-manifest.json": "29d1b9e6906f69a4db13608a0e9084b0c9a6f0c860cec139a09766fae3181479"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.36.0"
+    ],
+    "paranoid_theorems_checked": 12,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 12 Challenge.lean theorems over SphericalCert_d12_N218 (K(12, 3/8) >= 218) replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo spherical-codes-records --paranoid --palomar-ready --pretty"
+  }
+}

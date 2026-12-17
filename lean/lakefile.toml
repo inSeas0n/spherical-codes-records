@@ -1,0 +1,15 @@
+name = "SphericalCodesRecords"
+defaultTargets = ["SphericalCodesRecords", "Challenge"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "SphericalCert_d12_N218"
+
+[[lean_lib]]
+name = "SphericalCodesRecords"
+
+[[lean_lib]]
+name = "Challenge"
