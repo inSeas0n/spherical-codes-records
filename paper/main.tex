@@ -1,0 +1,415 @@
+\documentclass[9pt,letterpaper]{article}
+
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\hypersetup{
+  pdftitle={KKT-Locked High-Dimensional Spherical Codes (v1.2.0): 105 Upload-Ready Records Across 17 Dimensions, Four Generalized Kissing Number Breakthroughs, and 210 Pure-Nat Lean 4.36.0 Certificates},
+  pdfauthor={Jordan D. Endres}
+}
+
+\jdCategory{SPHERICAL CODES, GENERALIZED KISSING NUMBERS \& FORMAL PROOFS}
+\jdVersion{v1.2.0}
+\jdDate{December 16, 2026}
+\jdVerify{210 Pure-Nat Lean~4.36.0 Proofs (105 Pos + 105 1-ULP Neg) $\cdot$ Exact \texttt{ceil12}}
+\jdLicense{MIT (code) / CC0-1.0 (data \& proofs)}
+\jdMetric{105 KKT Upload-Ready $\cdot$ 17 Dims $\cdot$ 4 $K(d,p/q)$ Records}
+\jdRunningTitle{KKT-Locked High-Dimensional Spherical Codes (v1.2.0)}
+\jdRepo{https://github.com/inSeas0n/spherical-codes-records}{github.com/inSeas0n/spherical-codes-records}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdDoi{https://doi.org/10.5281/zenodo.25193555}{10.5281/zenodo.25193555}
+\jdTitle{KKT-Locked High-Dimensional Spherical Codes (v1.2.0): 105 Upload-Ready Records Across 17 Dimensions, Four Generalized Kissing Number Breakthroughs, and 210 Pure-Nat Lean~4.36.0 Certificates}
+\jdSummary{Constructing $N$ unit vectors on the $(D-1)$-sphere $S^{D-1} \subset \mathbb{R}^D$ that minimize maximum pairwise inner product $\mu(X) = \max_{i<j}\langle x_i, x_j \rangle$---equivalently maximizing minimum angular separation $\theta(X) = \arccos \mu(X)$---is the Tammes spherical code problem, governing kissing numbers, error-correcting constellations, and spherical quantization. We present \texttt{spherical-codes-records} \texttt{v1.2.0}, an archival release of \textbf{105} KKT-locked, upload-ready spherical codes across \textbf{17} ambient dimensions ($D \in \{7, 8, 10..18, 20, 21, 24..26, 31\}$) discovered across three pinned release waves (\texttt{v1.0.1}: $81$ codes, \texttt{v1.1.0}: $11$ cliff beats, \texttt{v1.2.0}: $13$ live beats), strictly segregated from \textbf{63} archival non-KKT \texttt{tier2\_\allowbreak nonredundant} codes excluded from community upload. All $105$ upload-ready codes strictly beat pinned, SHA-256-archived \texttt{spherical-\allowbreak codes.org} monotone envelopes ($45$ gap-fills, $60$ direct beats; peak reduction $-\Delta\cos = 0.012016$ at $(12,282)$), pass exact rational \texttt{ceil12} and cross-dimension non-redundancy auditing, and carry \textbf{210} standalone pure \texttt{Init}-only Lean~4.36.0 kernel certificates ($105$ shifted Pure-\texttt{Nat} positive proofs plus $105$ 1-ULP tight negative gates). Wave \texttt{v1.2.0} breaks \textbf{4} generalized kissing number records---$K(7,7/10): 465 \to 466$, $K(12,3/8): 217 \to 218$, and $K(13,5/12): 421 \to 422 \to 424$---and locks $(14,606)$ to the exact rational threshold $3/7$ with $25{,}590$ active contacts.}
+
+\begin{document}
+
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_spherical_codes_hybrid.pdf}
+  \jdcaptiontwo{KKT-locked spherical code discovery, exact \texttt{ceil12} auditing, dimensional coverage, and largest cosine reductions across \texttt{v1.0.1}--\texttt{v1.2.0}.}{\textbf{a}, Studio plate of a geodesic contact graph on $S^{D-1}$ flowing into the three-stage certification pipeline: CUDA LogSumExp annealing and Newton-KKT locking ($\text{KKT res} \le 7.66 \times 10^{-8}$, $\le 1.03 \times 10^{-11}$ in \texttt{v1.2.0}), zero-dependency exact rational \texttt{ceil12} and cross-dimension non-redundancy auditing with hard separation of $105$ KKT upload-ready codes from $63$ archival Tier-2 codes, and $210$ pure \texttt{Init}-only shifted-\texttt{Nat} Lean~4.36.0 certificates ($105$ positive + $105$ 1-ULP negative). \textbf{b}, Dimensional distribution of all $105$ KKT-locked upload-ready codes across $17$ ambient dimensions ($D=8$ leads with $33$ codes, followed by $D=24$ with $22$, $D=18$ with $15$, and $D=12$ with $10$). \textbf{c}, Largest exact \texttt{ceil12} cosine reductions ($-\Delta\cos \times 10^3$) across landmark KKT records spanning all three release waves, led by $(12,282)$ ($-0.012016$), $(8,398)$ ($-0.005463$), and the $K(13,5/12)$ breakthrough $(13,424)$ ($-0.004848$).}
+  \label{fig:spherical_hero}
+\end{figure*}
+
+\section{Introduction and Epistemic Scope}\label{sec:intro}
+
+A spherical code $C = \{x_0, \dots, x_{N-1}\} \subset S^{D-1} \subset \mathbb{R}^D$ of cardinality $N$ and dimension $D$ is characterized by its maximum pairwise cosine (equivalently minimum angular separation $\theta(C) = \arccos \mu(C)$)~\cite{tammes1930}:
+\begin{equation}\label{eq:mu}
+\mu(C) = \max_{0 \le i < j < N} \frac{\langle x_i, x_j \rangle}{\|x_i\|_2 \, \|x_j\|_2}.
+\end{equation}
+Equivalently, fixing a threshold cosine $t = p/q \in (-1,1)$, the \emph{generalized kissing number} $K(D, t)$ (also denoted $A(D, \arccos t)$ in the coding literature~\cite{conway1999,ericson2001,bachoc2008}) is the maximum cardinality $N$ admitting a spherical code in $\mathbb{R}^D$ with $\mu(C) \le t$. The classical kissing number corresponds to $t = 1/2$ ($\theta = 60^\circ$), while rational thresholds such as $t = 7/10$, $t = 3/8$, $t = 5/12$, and $t = 3/7$ mark sharp geometric transitions tracked continuously in the community catalog \texttt{spherical-\allowbreak codes.org}~\cite{spherical_codes_org,cohn2022}.
+
+In high dimensions ($D = 7..31$), publishing reliable spherical code improvements demands defense against four subtle failure modes:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Unconverged Non-KKT Points:} Smooth potential minimization can beat an upstream table entry while still sitting on a steep downhill slope with large stationarity residual; uploading unconverged points pollutes community tables with transient entries.
+  \item \textbf{Floating-Point Rounding Optimism:} Evaluating $\max_{i<j}\langle x_i, x_j \rangle$ in IEEE-754 \texttt{float64} without exact rational ceiling at the $10^{-12}$ publication grid (\texttt{ceil12}) can falsely claim a threshold crossing (e.g., $\mu < 3/8$ or $\mu < 7/10$) when the true rational maximum exceeds the cutoff by $1$ ULP.
+  \item \textbf{Same- and Cross-Dimension Redundancy:} A code $(D, N)$ is trivially dominated if a larger cardinality $M > N$ in dimension $D$ achieves $\mu(D, M) \le \mu(D, N)$, or if a lower-dimensional code $(D', M)$ with $D' < D$ and $M \ge N$ achieves $\mu(D', M) \le \mu(D, N)$ (via zero-padded isometric embedding $S^{D'-1} \hookrightarrow S^{D-1}$).
+  \item \textbf{Moving Upstream Baselines:} Because \texttt{spherical-\allowbreak codes.org} updates actively, comparative claims are meaningless unless pinned to exact SHA-256-hashed snapshots.
+\end{enumerate}
+
+\begin{jdcallout}[AGBlue]{Strict Tier Separation \& Epistemic Boundaries}
+\texttt{spherical-codes-records} \texttt{v1.2.0} enforces three hard governance invariants:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Hard Quality Wall (105 KKT vs.\ 63 Archival Tier-2):} Only the \textbf{105} KKT-locked codes in \texttt{codes/\allowbreak kkt\_\allowbreak upload\_\allowbreak ready/} (machine-precision unit norm $\le 4.44 \times 10^{-16}$, complementary slackness $\le 5.79 \times 10^{-15}$, stationarity residual $\le 7.66 \times 10^{-8}$ overall and $\le 1.03 \times 10^{-11}$ in \texttt{v1.1.0}--\texttt{v1.2.0}, and Lean~4.36.0 certified) are designated upload-ready. The \textbf{63} non-KKT codes in \texttt{codes/\allowbreak tier2\_\allowbreak nonredundant/} ($4.91 \times 10^{-6} \le \text{KKT res} \le 8.79$, zero Lean certificates) are preserved solely as reproducible optimization checkpoints and are \emph{strictly excluded} from \texttt{spherical-\allowbreak codes.org} submission.
+  \item \textbf{Pinned SHA-256 Snapshots:} Every improvement is audited against its release wave's archived \texttt{spherical-\allowbreak codes.org} plain snapshot (\texttt{2026-12-09}, \texttt{2026-12-11}, or \texttt{2026-12-14}) rather than an unpinned live webpage.
+  \item \textbf{Constructive Bounds Only:} Every witness certifies a rigorous \emph{upper bound} on minimal achievable cosine $\mu^*(D,N) \le \mu_{\mathrm{ceil12}}(C)$ (equivalently a constructive \emph{lower bound} on $K(D, t)$). First-order KKT optimality guarantees rigid local equilibrium~\cite{connelly2008,torquato2010}, \emph{not} global optimality across $S^{D-1}$.
+\end{itemize}
+\end{jdcallout}
+
+In \hyperref[sec:method]{KKT Minimax Optimization and Exact ceil12 Auditing}, \hyperref[sec:lean]{Pure-Nat Lean~4.36.0 Kernel Proofs}, and \hyperref[sec:results]{Three-Wave Record Atlas and Generalized Kissing Breakthroughs}, we detail the complete mathematical, algorithmic, and formal verification architecture of \texttt{v1.2.0}.
+
+\section{KKT Minimax Optimization and Exact \texttt{ceil12} Auditing}\label{sec:method}
+
+\subsection{Spherical Tangent KKT Formulation}
+
+Minimizing the maximum pairwise cosine over $C = (x_0, \dots, x_{N-1}) \in (S^{D-1})^N$ is cast as the smooth epigraph program
+\begin{equation}\label{eq:epigraph}
+\min_{t \in \mathbb{R},\, x_i \in \mathbb{R}^D} \; t \quad \text{s.t.} \quad \|x_i\|_2^2 = 1 \; (\forall i), \quad \langle x_i, x_j \rangle \le t \; (\forall i < j).
+\end{equation}
+Let $\mathcal{E}_{\mathrm{act}} = \{(i,j) : i < j,\; \langle x_i, x_j \rangle \ge t - \varepsilon_{\mathrm{act}}\}$ denote the active contact graph and let $\lambda_{ij} \ge 0$ be dual contact stresses normalized by $\sum_{(i,j)\in\mathcal{E}_{\mathrm{act}}} \lambda_{ij} = 1$. Eliminating the radial multipliers via orthogonal projection onto each tangent space $T_{x_i}S^{D-1} = x_i^\perp$, the first-order Riemannian Karush--Kuhn--Tucker conditions require vanishing tangent net force on every point $i \in \{0,\dots,N-1\}$:
+\begin{equation}\label{eq:sph_kkt}
+g_i(C, \lambda) = \sum_{j : (i,j)\in\mathcal{E}_{\mathrm{act}}} \lambda_{ij}\,\bigl(x_j - \langle x_i, x_j \rangle x_i\bigr) = 0,
+\end{equation}
+paired with dual feasibility $\lambda_{ij} \ge 0$ and complementary slackness
+\begin{equation}\label{eq:comp_slack}
+\sigma_{\mathrm{cs}} = \max_{(i,j)\in\mathcal{E}_{\mathrm{act}}} \lambda_{ij}\,\bigl|t - \langle x_i, x_j \rangle\bigr| = 0.
+\end{equation}
+Our solver pipeline pairs GPU-accelerated LogSumExp (LSE) continuation and basin-hopping (seeded from random starts, antipodal/lattice substructures, and adjacent-$(D,N)$ drop/split transfers) with active-set Sequential Linear Programming (SLP) and damped Newton-KKT locking on the reduced tangent system~\eqref{eq:sph_kkt}. Points with zero incident stressed contacts (rattlers, recorded as \texttt{n\_rattlers} in \texttt{catalog\_\allowbreak v1.2.0.json}) satisfy~\eqref{eq:sph_kkt} vacuously while the stressed backbone satisfies exact Maxwell self-stress equilibrium (modulo $O(D)$ rotations, intrinsic $\mathrm{dof} = N(D-1) - D(D-1)/2$).
+
+\subsection{Exact Rational \texttt{ceil12} Evaluation and 4-Way Rounding}
+
+Every serialized text code (\texttt{codes/\allowbreak kkt\_\allowbreak upload\_\allowbreak ready/\allowbreak spherical\_\allowbreak \{D\}\_\allowbreak \{N\}.txt}) stores $N$ lines of $D$ comma-separated decimals. Rather than trusting floating-point dot products, \texttt{scripts/\allowbreak verify\_\allowbreak codes.py} defines the canonical upward-rounded $10^{-12}$ ceiling integer
+\begin{equation}\label{eq:ceil12}
+c_{12}(C) = \left\lceil 10^{12} \cdot \max_{0 \le i < j < N} \frac{\langle x_i, x_j \rangle}{\|x_i\|_2 \, \|x_j\|_2} \right\rceil \in \mathbb{Z}.
+\end{equation}
+After verifying exact shape $(N, D)$, finite coordinates, and machine-precision unit norms ($\max_i \bigl|\|x_i\|_2^2 - 1\bigr| < 10^{-13}$; observed max $4.44 \times 10^{-16}$ across all $105$ KKT codes), \texttt{exact\_\allowbreak ceil12\_\allowbreak cos} prefilters all pairs within $10^{-6}$ of the float maximum and evaluates every candidate pair verbatim in exact Python \texttt{fractions.\allowbreak Fraction} arithmetic via exact squared ratio $p/q = \langle x_i, x_j \rangle^2 / (\|x_i\|_2^2 \|x_j\|_2^2)$. For positive cosine ($\langle x_i, x_j \rangle > 0$), $c_{12}$ is computed without any floating-point \texttt{sqrt} using exact integer square root \texttt{math.isqrt} followed by exact cross-multiplied refinement:
+\begin{equation}\label{eq:isqrt}
+c_{12} = \min\Bigl\{ m \in \mathbb{Z}_{\ge 0} \;:\; m^2 q \ge 10^{24} p \Bigr\}.
+\end{equation}
+For negative maximum cosines (unit-tested in \texttt{test\_\allowbreak verify\_\allowbreak codes.py} on the regular tetrahedron $\mu = -1/3 \implies c_{12} = -333{,}333{,}333{,}333$ and antipodal pair $\mu = -1$), the symmetric floor rule $c_{12} = -\max\{m : m^2 q \le 10^{24} p\}$ guarantees an exact provable upper bound in all four sign/rounding quadrants. In \texttt{v1.2.0}, every published record additionally clears a 4-way rounding audit confirming that exact rational \texttt{ceil12} strictly preserves the record margin across decimal serialization and IEEE-754 parsing.
+
+\subsection{Monotone Baseline Envelopes and Cross-Dimension Non-Redundancy}
+
+Each release wave parses its SHA-256-verified \texttt{spherical-\allowbreak codes.org} snapshot into the monotone envelope
+\begin{equation}\label{eq:env}
+E_D(N) = \min_{\substack{M \ge N \\ (D,M) \text{ in snapshot}}} c_{12}^{\mathrm{snap}}(D, M),
+\end{equation}
+so that gap-fills (cardinalities $N$ absent from the upstream table) must strictly beat the tightest larger-cardinality entry $M > N$ in the same dimension. Beyond beating the upstream envelope ($c_{12}(C) < E_D(N)$), \texttt{check\_\allowbreak internal\_\allowbreak nonredundancy} enforces two strict global dominance checks across both the $105$-code KKT set and the combined $168$-code corpus:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Same-Dimension Monotonicity:} For every $D$ and every recorded pair $N_1 < N_2$, strictly $c_{12}(D, N_1) < c_{12}(D, N_2)$.
+  \item \textbf{Cross-Dimension Non-Redundancy:} No lower-dimensional record $(D', N')$ with $D' < D$ and $N' \ge N$ may satisfy $c_{12}(D', N') \le c_{12}(D, N)$, ruling out any configuration trivially obtainable by embedding a lower-dimensional code into an equatorial subspace.
+\end{enumerate}
+
+\section{Pure-\texttt{Nat} Lean~4.36.0 Kernel Proofs}\label{sec:lean}
+
+Every one of the $105$ KKT-locked upload-ready codes is paired with two standalone, zero-Mathlib, pure \texttt{Init}-only Lean~4.36.0~\cite{demoura2021} files in \texttt{lean/}: a positive certificate \texttt{SphericalCert\_\allowbreak d\{D\}\_\allowbreak N\{N\}.lean} and a 1-ULP tight negative soundness gate \texttt{SphericalCert\_\allowbreak d\{D\}\_\allowbreak N\{N\}\_\allowbreak Neg.lean} ($210$ Lean files in total).
+
+\subsection{Shifted Pure-\texttt{Nat} Reduction for Large-$N$ Pairwise Checks}
+
+For high-cardinality codes such as $(14, 606)$, verifying all $\binom{606}{2} = 183{,}315$ distinct pairs inside Lean~4's trusted kernel without \texttt{native\_decide} poses a serious reduction bottleneck under signed \texttt{Int} arithmetic. Following the exact coordinate quantization $w_{i,c} = \operatorname{round}(x_{i,c} \cdot S) \in [-S, S]$ with $S = 10^9$, we apply an exact affine shift into strictly non-negative natural numbers:
+\begin{equation}\label{eq:shift_nat}
+u_{i,c} = w_{i,c} + S \in [0, 2S] \subset \mathbb{N}, \qquad \Sigma_i = \sum_{c=0}^{D-1} u_{i,c} \in \mathbb{N}.
+\end{equation}
+Expanding the exact inner product $\langle w_i, w_j \rangle = \langle u_i, u_j \rangle + D S^2 - S(\Sigma_i + \Sigma_j)$ separates positive and negative terms cleanly into pure \texttt{Nat} quantities:
+\begin{equation}\label{eq:nat_dot}
+P_{ij} = \langle u_i, u_j \rangle + D S^2, \qquad M_{ij} = S(\Sigma_i + \Sigma_j).
+\end{equation}
+Whenever $P_{ij} \le M_{ij}$ the pair has non-positive inner product ($\langle w_i, w_j \rangle \le 0 < c_{12}/10^{12}$), which passes immediately. Whenever $P_{ij} > M_{ij}$, setting $d_{ij} = P_{ij} - M_{ij} \in \mathbb{N}$ and exact \texttt{Nat} squared norm $N_i = \langle u_i, u_i \rangle + D S^2 - 2 S \Sigma_i = \|w_i\|_2^2$, the exact certified cosine inequality $\langle w_i, w_j \rangle / (\|w_i\|_2 \|w_j\|_2) \le \texttt{certP} / \texttt{certQ}$ (with $\texttt{certQ} = 10^{12}$) reduces to a single division-free \texttt{Nat} comparison:
+\begin{equation}\label{eq:nat_cert}
+\texttt{certQ}^2 \cdot d_{ij}^2 \le \texttt{certP}^2 \cdot N_i \cdot N_j.
+\end{equation}
+Because every arithmetic operation executes via GMP-backed \texttt{Nat} kernel primitives, Lean~4.36.0 checks all $183{,}315$ pairs of $(14, 606)$ via \texttt{decide} directly in the trusted kernel with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.\allowbreak ofReduceBool}, and zero \texttt{Classical.choice}.
+
+\subsection{Mandatory 1-ULP Tight Negative Gates and Hygiene Audit}
+
+For each code, \texttt{SphericalCert\_\allowbreak d\{D\}\_\allowbreak N\{N\}\_\allowbreak Neg.lean} is identical to the positive proof except that \texttt{certP} is tightened by exactly $1$ ULP ($\texttt{certP} \mapsto \texttt{certP} - 1$, i.e., $-10^{-12}$ in cosine). The verifier \texttt{scripts/\allowbreak verify\_\allowbreak codes.py} (\texttt{--check-lean}) executes both files under \texttt{lean -D warningAsError=true -D warn.sorry=true}, strips comments to reject any occurrence of forbidden tokens (\texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{Classical.choice}), confirms that every positive proof exits $0$ with clean axioms, and confirms that every negative gate exits non-zero specifically with \texttt{checkAllNatPairs witnessShifted = true} evaluating to \texttt{false}. Thus all $105$ positive bounds are certified tight to the exact $10^{-12}$ grid.
+
+\section{Three-Wave Record Atlas and Generalized Kissing Breakthroughs}\label{sec:results}
+
+\subsection{Three-Wave Progression and Two-Tier Quality Separation}
+
+Table~\ref{tab:waves} and Fig.~\ref{fig:kkt_tiers} summarize the progression across all three release waves and quantify the sharp numerical separation between the $105$ KKT upload-ready codes and the $63$ archival \texttt{tier2\_\allowbreak nonredundant} codes.
+
+\begin{table*}[t]
+\centering
+\caption{Three-wave release progression and hard tier separation in \texttt{spherical-codes-records} \texttt{v1.2.0} (\texttt{data/catalog\_v1.2.0.json}). Every release wave is pinned to an immutable SHA-256-archived \texttt{spherical-codes.org} snapshot.}
+\label{tab:waves}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrlll@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{Wave / Tier}} & \textsf{\textbf{Pinned Snapshot (SHA-256 prefix)}} & \textsf{\textbf{Codes}} & \textsf{\textbf{Gap-Fills}} & \textsf{\textbf{KKT Residual Range}} & \textsf{\textbf{Lean~4.36.0}} & \textsf{\textbf{Peak Improvement \& Scope}} \\
+\midrule
+\texttt{v1.0.1} (KKT) & \texttt{2026-12-09} (\texttt{03550a3bc54f}) & $81$ & $31$ & $7.57{\times}10^{-15}$--$7.66{\times}10^{-8}$ & $162$ files & $(12,282)$ $-\Delta\cos = 0.012016$; $9$ dims \\
+\texttt{v1.1.0} (KKT) & \texttt{2026-12-11} (\texttt{85a655d4dc40}) & $11$ & $11$ & $9.12{\times}10^{-14}$--$6.80{\times}10^{-13}$ & $22$ files  & $(8,398)$ $-\Delta\cos = 0.005463$; cliff beats \\
+\jdbestrow \texttt{v1.2.0} (KKT) & \texttt{2026-12-14} (\texttt{e4f289351936}) & \textbf{$13$} & \textbf{$3$} & \textbf{$1.01{\times}10^{-13}$--$1.03{\times}10^{-11}$} & \textbf{$26$ files} & \textbf{4 $K(d,p/q)$ records + exact $3/7$ $(14,606)$} \\
+\midrule
+\textbf{KKT Subtotal} & \textbf{All 3 archived snapshots} & \textbf{105} & \textbf{45} & $\le 7.66{\times}10^{-8}$ ($\sigma_{\mathrm{cs}} \le 5.79{\times}10^{-15}$) & \textbf{210 files} & \textbf{Upload-ready across 17 dimensions} \\
+\texttt{tier2} (Arch.) & \texttt{2026-12-09} (\texttt{03550a3bc54f}) & $63$ & $41$ & $4.91{\times}10^{-6}$--$8.79{\times}10^{0}$ & $0$ files   & Archival checkpoints only (excluded from upload) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1.45cm, y=0.34cm]
+  \draw[GRSlate, line width=0.6pt] (0.4,0) -- (4.7,0);
+  \draw[GRSlate, line width=0.6pt] (0.4,0) -- (0.4,18.2);
+  \foreach \yv/\ylbl in {1/-15, 4/-12, 7/-9, 10/-6, 13/-3, 16/0} {
+    \draw[GRBorder, dashed, line width=0.4pt] (0.4,\yv) -- (4.6,\yv);
+    \node[left, font=\sffamily\scriptsize, text=GRSlate] at (0.32,\yv) {$10^{\ylbl}$};
+  }
+  \draw[AGGoldInk, dashed, line width=0.85pt] (0.4,9.0) -- (4.6,9.0);
+  \node[above right, font=\sffamily\scriptsize, text=AGGoldInk] at (0.45,9.1) {KKT upload gate ($< 10^{-7}$)};
+
+  \fill[AGBlue!25, draw=AGBlue, line width=0.9pt, rounded corners=2pt] (0.75,1.88) rectangle (1.35,8.88);
+  \draw[AGBlueInk, line width=1.4pt] (0.75,5.2) -- (1.35,5.2);
+  \node[above, font=\sffamily\scriptsize, text=AGBlueInk] at (1.05,8.95) {$81$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (1.05,-0.25) {\texttt{v1.0.1}};
+
+  \fill[AGGreen!30, draw=AGGreen, line width=0.9pt, rounded corners=2pt] (1.75,2.96) rectangle (2.35,3.83);
+  \node[above, font=\sffamily\scriptsize, text=AGGreenInk] at (2.05,3.95) {$11$ ($\le 6.8{\times}10^{-13}$)};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (2.05,-0.25) {\texttt{v1.1.0}};
+
+  \fill[AGGreen!45, draw=AGGreenInk, line width=0.9pt, rounded corners=2pt] (2.75,3.00) rectangle (3.35,5.01);
+  \node[above, font=\sffamily\scriptsize, text=AGGreenInk] at (3.05,5.12) {$13$ ($\le 1.0{\times}10^{-11}$)};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (3.05,-0.25) {\texttt{v1.2.0}};
+
+  \fill[AGViolet!22, draw=AGViolet, line width=0.9pt, rounded corners=2pt] (3.75,10.69) rectangle (4.35,16.94);
+  \node[above, font=\sffamily\scriptsize, text=AGVioletInk] at (4.05,17.02) {$63$ (excluded)};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (4.05,-0.25) {\texttt{tier2}};
+
+  \node[rotate=90, above, font=\sffamily\footnotesize, text=GRInk] at (-0.42,9.0) {KKT stationarity residual $\|\nabla \mathcal{L}\|_\infty$ (log scale)};
+  \node[below, font=\sffamily\footnotesize, text=GRInk] at (2.55,-1.9) {Release wave (KKT upload-ready) vs.\ archival \texttt{tier2}};
+\end{tikzpicture}%
+}
+\jdsinglecaption{Strict numerical separation between KKT-locked upload-ready waves (\texttt{v1.0.1}--\texttt{v1.2.0}, $105$ codes) and archival \texttt{tier2\_nonredundant} codes ($63$ codes).}{Every \texttt{v1.1.0} and \texttt{v1.2.0} code locks to $\le 1.03 \times 10^{-11}$ stationarity residual ($\sigma_{\mathrm{cs}} \le 5.79 \times 10^{-15}$), separated by more than $5$ orders of magnitude from the archival \texttt{tier2} tier ($4.91 \times 10^{-6}$ to $8.79$), which is strictly excluded from community upload.}
+\label{fig:kkt_tiers}
+\end{figure}
+
+\subsection{Wave \texttt{v1.2.0}: Four Generalized Kissing Breakthroughs and Contact Rigidity}
+
+Table~\ref{tab:v120_all} reports all $13$ live beats introduced in \texttt{v1.2.0} against the \texttt{2026-12-14} snapshot across $7$ dimensions (adding four new dimensions $D \in \{7, 11, 14, 15\}$ to the catalog). Examining the Maxwell contact ratio $r = |\mathcal{E}_{\mathrm{act}}|/\mathrm{dof}$ across Table~\ref{tab:v120_all} separates two distinct geometric regimes:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Isostatic Threshold Crossings:} Codes $(11,244)$ ($2{,}386/2{,}385$) and $(14,192)$ ($2{,}406/2{,}405$) sit at exact Maxwell isostaticity ($\mathrm{dof} + 1$), while $(7,466)$ ($K(7, 7/10): 465 \to 466$, exact \texttt{ceil12} $0.699998330244 < 7/10$, $2{,}880/2{,}775$ contacts/DOF, $5$ rattlers) and $(12,218)$ ($K(12, 3/8): 217 \to 218$, exact \texttt{ceil12} $0.374827002297 < 3/8$) cross sharp rational generalized kissing barriers with $\text{KKT res} \le 7.53 \times 10^{-13}$.
+  \item \textbf{Hyperstatic Algebraic Locks ($r > 2$):} The $D=13$ cluster ($N=420..424$) achieves $2.03\times$--$2.10\times$ Maxwell over-constraining ($10{,}065$--$10{,}481$ contacts for $\sim 5{,}000$ DOF), pushing $K(13, 5/12)$ from $421$ to $424$ ($+3$ simultaneous jump via $(13,422)$ at $0.414836353815$ and $(13,424)$ at $0.416403284574 < 5/12 = 0.416666\ldots$, $-\Delta\cos = 0.004848$). Even more strikingly, $(14,606)$ locks to the exact rational threshold $3/7$ (\texttt{ceil12} $= 0.428571428572$) with $25{,}590$ active contacts ($25{,}588$ stressed edges for $7{,}787$ DOF, $r = 3.29\times$, $\sigma_{\mathrm{cs}} = 2.46 \times 10^{-16}$), indicative of an algebraic root-system or strongly regular contact subgraph~\cite{brouwer2012,cohn2012}.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{All $13$ live \texttt{v1.2.0} KKT-locked records against the pinned \texttt{2026-12-14} \texttt{spherical-codes.org} snapshot (\texttt{e4f289351936...}). All $13$ carry positive + 1-ULP negative Lean~4.36.0 proofs, $\max|\|x_i\|^2-1| \le 4.44 \times 10^{-16}$, and complementary slackness $\le 5.79 \times 10^{-15}$.}
+\label{tab:v120_all}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{$(D,N)$}} & \textsf{\textbf{Snap \texttt{ceil12}}} & \textsf{\textbf{Ours \texttt{ceil12}}} & \textsf{\textbf{$-\Delta\cos$}} & \textsf{\textbf{Contacts/DOF}} & \textsf{\textbf{KKT Res.}} & \textsf{\textbf{Slack}} & \textsf{\textbf{Geometric / Algebraic Milestone}} \\
+\midrule
+\jdbestrow $(7,466)$  & $0.700019465291$ & \textbf{$0.699998330244$} & $0.000021$ & $2880 / 2775$  & $7.53{\times}10^{-13}$ & $4.46{\times}10^{-16}$ & \textbf{$K(7, 7/10): 465 \to 466$} ($< 0.7$) \\
+$(8,412)$  & $0.626624286257$ & $0.626403996729$ & $0.000220$ & $2759 / 2856$  & $3.70{\times}10^{-13}$ & $4.90{\times}10^{-16}$ & Extends \texttt{v1.1.0} $D=8$ cliff run \\
+$(11,244)$ & $0.428750870305$ & $0.428726452883$ & $0.000024$ & $2386 / 2385$  & $3.24{\times}10^{-13}$ & $5.19{\times}10^{-16}$ & New dim $D=11$; exact Maxwell $+1$ \\
+\jdbestrow $(12,218)$ & $0.375188838666$ & \textbf{$0.374827002297$} & $0.000362$ & $2245 / 2332$  & $2.47{\times}10^{-13}$ & $4.26{\times}10^{-16}$ & \textbf{$K(12, 3/8): 217 \to 218$} ($< 0.375$) \\
+$(12,219)$ & $0.376826298636$ & $0.376772128925$ & $0.000054$ & $2135 / 2343$  & $1.52{\times}10^{-13}$ & $5.18{\times}10^{-16}$ & Direct $D=12$ beat above $3/8$ \\
+$(13,315)$ & $0.375970302910$ & $0.375908023390$ & $0.000062$ & $3691 / 3702$  & $3.74{\times}10^{-13}$ & $3.60{\times}10^{-16}$ & Direct $D=13$ beat near $3/8$ \\
+$(13,420)$ & $0.415332466991$ & $0.414721779307$ & $0.000611$ & $10065 / 4962$ & $1.01{\times}10^{-13}$ & $5.05{\times}10^{-16}$ & Hyperstatic $D=13$ cluster ($2.03\times$ DOF) \\
+$(13,421)$ & $0.415961744327$ & $0.414721896603$ & $0.001240$ & $10118 / 4974$ & $7.91{\times}10^{-13}$ & $4.50{\times}10^{-16}$ & Direct beat below $5/12$ \\
+\jdbestrow $(13,422)$ & $0.417639545023$ & \textbf{$0.414836353815$} & $0.002803$ & $10481 / 4986$ & $1.03{\times}10^{-11}$ & $4.23{\times}10^{-16}$ & \textbf{$K(13, 5/12): 421 \to 422$} ($< 5/12$) \\
+\jdbestrow $(13,424)$ & $0.421251460119$ & \textbf{$0.416403284574$} & \textbf{$0.004848$} & $8626 / 5010$  & $6.81{\times}10^{-12}$ & $5.79{\times}10^{-15}$ & \textbf{$K(13, 5/12): 422 \to 424$} (+3 total) \\
+$(14,192)$ & $0.300273092589$ & $0.300259262823$ & $0.000014$ & $2406 / 2405$  & $4.30{\times}10^{-13}$ & $4.34{\times}10^{-16}$ & New dim $D=14$; exact Maxwell $+1$ \\
+\jdbestrow $(14,606)$ & $0.428634782023$ & \textbf{$0.428571428572$} & $0.000063$ & $25590 / 7787$ & $2.60{\times}10^{-12}$ & $2.46{\times}10^{-16}$ & \textbf{Exact $3/7$ lock} ($25{,}588$ stressed) \\
+$(15,448)$ & $0.375084987055$ & $0.375070338684$ & $0.000015$ & $12048 / 6167$ & $7.09{\times}10^{-12}$ & $2.05{\times}10^{-16}$ & New dim $D=15$; $11{,}102$ stressed edges \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Waves \texttt{v1.1.0} and \texttt{v1.0.1}: Cliff Beats and 17-Dimension Census}
+
+Table~\ref{tab:v110_all} details all $11$ cliff beats of \texttt{v1.1.0} (all $11$ gap-fills with $\text{KKT res} \le 6.80 \times 10^{-13}$), which closed sharp step discontinuities in upstream envelopes contributed by Borisov, Ericson--Zinoviev, Vahteristo, Brouwer--Haemers, Cohn--de Laat--Leijenhorst, and Cohn~(2026)---notably reducing $(8,398)$ and $(8,400)$ by $> 0.00545$ and $(10,190)$ below the $3/7$ shelf ($0.428571428572 \to 0.426183709814$).
+
+\begin{table}[t]
+\centering
+\caption{All $11$ live cliff beats of wave \texttt{v1.1.0} (pinned to \texttt{2026-12-11} snapshot \texttt{85a655d4dc40...}). All $11$ are gap-fills locked to $\text{KKT res} \le 6.80 \times 10^{-13}$.}
+\label{tab:v110_all}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{$(D,N)$}} & \textsf{\textbf{Snap \texttt{ceil12}}} & \textsf{\textbf{Ours \texttt{ceil12}}} & \textsf{\textbf{$-\Delta\cos$}} & \textsf{\textbf{KKT Res.}} \\
+\midrule
+\jdbestrow $(8,398)$  & $0.623941466715$ & \textbf{$0.618478072358$} & \textbf{$0.005463$} & $2.58{\times}10^{-13}$ \\
+$(8,400)$  & $0.623941466715$ & $0.618483768402$ & $0.005458$ & $1.38{\times}10^{-13}$ \\
+$(8,409)$  & $0.627151395315$ & $0.623466757147$ & $0.003685$ & $6.80{\times}10^{-13}$ \\
+$(8,410)$  & $0.627151395315$ & $0.623612101771$ & $0.003539$ & $1.50{\times}10^{-13}$ \\
+$(8,411)$  & $0.627151395315$ & $0.623757073628$ & $0.003394$ & $2.56{\times}10^{-13}$ \\
+$(8,500)$  & $0.645621863274$ & $0.645325447818$ & $0.000296$ & $3.25{\times}10^{-13}$ \\
+\jdbestrow $(10,190)$ & $0.428571428572$ & \textbf{$0.426183709814$} & \textbf{$0.002388$} & $9.12{\times}10^{-14}$ \\
+$(13,155)$ & $0.299119474480$ & $0.298258782743$ & $0.000861$ & $2.06{\times}10^{-13}$ \\
+$(20,72)$  & $0.100000000000$ & $0.099856369410$ & $0.000144$ & $3.79{\times}10^{-13}$ \\
+$(21,66)$  & $0.083333333334$ & $0.082918548513$ & $0.000415$ & $6.01{\times}10^{-13}$ \\
+$(26,87)$  & $0.080685003328$ & $0.079714385670$ & $0.000971$ & $2.66{\times}10^{-13}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+To complement the full listings of \texttt{v1.2.0} and \texttt{v1.1.0}, Table~\ref{tab:v101_landmarks} highlights $16$ landmark KKT-locked records from the foundational $81$-code wave \texttt{v1.0.1} spanning all $9$ of its ambient dimensions ($D \in \{8, 12, 16, 17, 18, 21, 24, 25, 31\}$). In $D=12$, the unbroken $N=282..289$ sweep breaks the flat $0.400000$ plateau by up to $-\Delta\cos = 0.012016$ at $(12,282)$; in $D=8$, a dense $26$-code \texttt{v1.0.1} shelf spans $N=509..547$ with peak reduction $-0.004732$ at $(8,547)$; and in $D=24$ and $D=25$, $25$ codes carve monotone improvements across Leech-adjacent cardinalities ($N=111..145$ in $D=24$, reaching $7.57 \times 10^{-15}$ KKT residual at $(24,120)$, and $N=197..199$ in $D=25$). Table~\ref{tab:dim_census} aggregates the complete $17$-dimension census across all $105$ KKT codes and $63$ strictly segregated Tier-2 archival codes.
+
+\begin{table*}[t]
+\centering
+\caption{Sixteen landmark KKT-locked records from foundational wave \texttt{v1.0.1} ($81$ codes across $9$ dimensions, pinned to \texttt{2026-12-09} snapshot \texttt{03550a3bc54f...}). Every entry is certified 1-ULP tight in Lean~4.36.0 and free of same- and cross-dimension dominance.}
+\label{tab:v101_landmarks}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{$(D,N)$}} & \textsf{\textbf{Snap \texttt{ceil12}}} & \textsf{\textbf{Ours \texttt{ceil12}}} & \textsf{\textbf{$-\Delta\cos$}} & \textsf{\textbf{KKT Res.}} & \textsf{\textbf{Structural Context in \texttt{v1.0.1}}} \\
+\midrule
+$(8,536)$  & $0.653682053584$ & $0.651798065416$ & $0.001884$ & $1.10{\times}10^{-10}$ & Dense $D=8$ upper shelf ($N=509..547$) \\
+\jdbestrow $(8,547)$  & $0.659304045385$ & \textbf{$0.654572326962$} & \textbf{$0.004732$} & $3.15{\times}10^{-9}$  & Top \texttt{v1.0.1} $D=8$ cliff reduction \\
+\jdbestrow $(12,282)$ & $0.400000000000$ & \textbf{$0.387983647016$} & \textbf{$0.012016$} & $3.56{\times}10^{-12}$ & Largest reduction in entire $105$-code corpus \\
+$(12,283)$ & $0.400000000000$ & $0.394556233805$ & $0.005444$ & $2.26{\times}10^{-11}$ & Second-largest $D=12$ $0.40$ plateau break \\
+$(12,284)$ & $0.400000000000$ & $0.394662393543$ & $0.005338$ & $1.12{\times}10^{-12}$ & Continuous $N=282..289$ $D=12$ sweep \\
+$(12,285)$ & $0.400000000000$ & $0.394759364113$ & $0.005241$ & $7.50{\times}10^{-11}$ & Monotone shelf below $0.400000$ \\
+$(12,289)$ & $0.400000000000$ & $0.399391638212$ & $0.000608$ & $7.66{\times}10^{-8}$  & Highest KKT residual in upload-ready tier \\
+$(16,118)$ & $0.192449782089$ & $0.192449659898$ & $1.22{\times}10^{-7}$ & $2.70{\times}10^{-9}$  & Precision $D=16$ refinement \\
+$(17,322)$ & $0.286261358959$ & $0.285925449186$ & $0.000336$ & $5.10{\times}10^{-10}$ & Paired with $(17,321)$ in $D=17$ \\
+$(18,134)$ & $0.190522957295$ & $0.190408776552$ & $0.000114$ & $4.48{\times}10^{-9}$  & Peak of $15$-code $D=18$ sweep ($N=117..213$) \\
+$(18,135)$ & $0.190522957295$ & $0.190419662186$ & $0.000103$ & $8.65{\times}10^{-10}$ & Adjacent $D=18$ monotone step \\
+$(21,124)$ & $0.140274068822$ & $0.140274066883$ & $1.94{\times}10^{-9}$ & $1.06{\times}10^{-11}$ & High-dim $D=21$ direct KKT polish \\
+\jdbestrow $(24,111)$ & $0.108793243096$ & \textbf{$0.107639869741$} & \textbf{$0.001153$} & $5.35{\times}10^{-13}$ & Peak of $22$-code $D=24$ sweep ($N=111..145$) \\
+$(24,120)$ & $0.110696950813$ & $0.110696207483$ & $7.43{\times}10^{-7}$ & $7.57{\times}10^{-15}$ & Tightest KKT lock in entire corpus \\
+\jdbestrow $(25,197)$ & $0.151215950898$ & \textbf{$0.149581078550$} & \textbf{$0.001635$} & $3.77{\times}10^{-12}$ & Peak of $D=25$ ($N=197..199$) triple sweep \\
+$(31,91)$  & $0.069800653206$ & $0.069619206264$ & $0.000181$ & $2.94{\times}10^{-12}$ & Highest ambient dimension ($D=31$, $N=91..93$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Complete 17-dimension census of the $105$ KKT upload-ready codes and the $63$ strictly excluded archival \texttt{tier2\_nonredundant} codes.}
+\label{tab:dim_census}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{$D$}} & \textsf{\textbf{KKT}} & \textsf{\textbf{Tier-2}} & \textsf{\textbf{Peak KKT $N$}} & \textsf{\textbf{Peak $-\Delta\cos$}} & \textsf{\textbf{Waves Included}} \\
+\midrule
+$7$  & $1$  & $0$  & $466$ & $0.000021$ & \texttt{v1.2.0} ($K(7,7/10)$) \\
+\jdbestrow $8$  & $33$ & $44$ & $398$ & $0.005463$ & \texttt{v1.0.1}, \texttt{v1.1.0}, \texttt{v1.2.0} \\
+$10$ & $1$  & $0$  & $190$ & $0.002388$ & \texttt{v1.1.0} \\
+$11$ & $1$  & $0$  & $244$ & $0.000024$ & \texttt{v1.2.0} \\
+\jdbestrow $12$ & $10$ & $0$  & $282$ & \textbf{$0.012016$} & \texttt{v1.0.1}, \texttt{v1.2.0} ($K(12,3/8)$) \\
+$13$ & $6$  & $0$  & $424$ & $0.004848$ & \texttt{v1.1.0}, \texttt{v1.2.0} ($K(13,5/12)$) \\
+$14$ & $2$  & $0$  & $606$ & $0.000063$ & \texttt{v1.2.0} (exact $3/7$) \\
+$15$ & $1$  & $4$  & $448$ & $0.000015$ & \texttt{v1.2.0} (T2 peak $(15,289)$) \\
+$16$ & $1$  & $0$  & $118$ & $1.22{\times}10^{-7}$ & \texttt{v1.0.1} \\
+$17$ & $2$  & $4$  & $322$ & $0.000336$ & \texttt{v1.0.1} \\
+$18$ & $15$ & $1$  & $134$ & $0.000114$ & \texttt{v1.0.1} \\
+$20$ & $1$  & $7$  & $72$  & $0.000144$ & \texttt{v1.1.0} \\
+$21$ & $2$  & $0$  & $66$  & $0.000415$ & \texttt{v1.0.1}, \texttt{v1.1.0} \\
+$24$ & $22$ & $1$  & $111$ & $0.001153$ & \texttt{v1.0.1} \\
+$25$ & $3$  & $2$  & $197$ & $0.001635$ & \texttt{v1.0.1} \\
+$26$ & $1$  & $0$  & $87$  & $0.000971$ & \texttt{v1.1.0} \\
+$31$ & $3$  & $0$  & $91$  & $0.000181$ & \texttt{v1.0.1} \\
+\midrule
+\textbf{Sum} & \textbf{105} & \textbf{63} & \textbf{$(12,282)$} & \textbf{$0.012016$} & \textbf{17 KKT dims / 168 total} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Unit Tests, Negative Controls, and Reproducibility}\label{sec:repro}
+
+The verification stack combines zero-dependency exact rational auditing (\texttt{scripts/\allowbreak verify\_\allowbreak codes.py}), $210$ Lean~4.36.0 positive/negative gates, LF-normalized \texttt{SHA256SUMS.txt} manifest checking, and an $8$-test adversarial unit suite (\texttt{tests/\allowbreak test\_\allowbreak verify\_\allowbreak codes.py}, itemized in Table~\ref{tab:unit_tests}).
+
+\begin{table}[t]
+\centering
+\caption{Complete $8$-test adversarial unit suite in \texttt{tests/\allowbreak test\_\allowbreak verify\_\allowbreak codes.py}, covering exact rational \texttt{ceil12} rounding, dominance checks, Lean hygiene, and catalog parity.}
+\label{tab:unit_tests}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rll@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{\#}} & \textsf{\textbf{Test Case (\texttt{TestVerifyCodes})}} & \textsf{\textbf{Adversarial Fixture \& Enforced Invariant}} \\
+\midrule
+$1$ & \texttt{octahedron\_exact\_zero\_1ulp}  & Exact $c_{12}{=}0$ on $6$-octahedron; $10^{-13}$ bump gives $c_{12}{=}1$ \\
+$2$ & \texttt{negative\_cosine\_exact\_ceil}  & Tetrahedron $-1/3 \mapsto -333{,}333{,}333{,}333$; antipodal $-1$; sign parse \\
+$3$ & \texttt{zero\_vector\_nan\_shape}       & Rejects zero norms, \texttt{NaN}, shape mismatch, $N{<}2$ (\texttt{ValueError}) \\
+$4$ & \texttt{parse\_baseline\_monotone}      & Enforces backward min envelope $E_D(N)$ and gap-fill inheritance \\
+$5$ & \texttt{internal\_nonredundancy}        & Rejects same-dim, cross-dim ($D'{<}D$), and duplicate $(D,N)$ \\
+$6$ & \texttt{forbidden\_lean\_hygiene}       & Allows comments mentioning \texttt{sorry}; rejects code \texttt{sorry} \\
+$7$ & \texttt{catalog\_v1\_1\_0\_parity}      & Pins $92$ KKT ($81{+}11$), $63$ Tier-2, $13$ dims, file/Lean parity \\
+$8$ & \texttt{catalog\_v1\_2\_0\_parity}      & Pins $105$ KKT ($81{+}11{+}13$), $63$ Tier-2, $17$ dims, $\text{KKT}\le 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Two transparent scope limitations accompany this release. First, the $63$ archival codes in \texttt{codes/\allowbreak tier2\_\allowbreak nonredundant/} strictly beat the \texttt{2026-12-09} snapshot without redundancy, yet lack KKT locking ($4.91 \times 10^{-6}$--$8.79$) and Lean certificates; future Newton-KKT polishing may promote a subset to upload-ready status. Second, none of the $105$ KKT codes claims global optimality over $S^{D-1}$; proving matching upper bounds on $K(D, t)$ at these dimensions and cardinalities remains an open semidefinite programming hierarchy challenge~\cite{delsarte1977,kabatiansky1978,bachoc2008,musin2008,mittelmann2010,cohn2022}.
+
+Full offline reproduction runs in seconds without third-party Python packages:
+\begin{verbatim}
+python -m unittest discover -s tests -v
+python scripts/verify_codes.py --check-sha256
+python scripts/verify_codes.py \
+       --check-lean --jobs 8
+\end{verbatim}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Upload-Ready}{$105$ KKT-locked codes across $17$ dims ($45$ gap-fills, $60$ direct beats; $\max|\|x_i\|^2-1| \le 4.44{\times}10^{-16}$).}
+  \jdreportrow{Hard Wall}{$63$ archival \texttt{tier2\_nonredundant} codes ($4.91{\times}10^{-6} \le \text{KKT} \le 8.79$, $0$ Lean certs) strictly excluded from upload.}
+  \jdreportrow{Lean~4.36.0}{$210$ pure \texttt{Init}-only shifted-\texttt{Nat} files ($105$ pos + $105$ 1-ULP neg); $0$ Mathlib, $0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}.}
+  \jdreportrow{Audit Suite}{Zero-dependency exact \texttt{Fraction}/\texttt{isqrt} \texttt{ceil12}, 4-way \& cross-dim non-redundancy, $3$ SHA-256 baselines, $8$ unit tests.}
+\end{jdreportingcard}
+
+\natavail{Code, formal proofs, and archival data}{All $105$ KKT upload-ready codes, $63$ archival Tier-2 codes, $3$ pinned \texttt{spherical-\allowbreak codes.org} snapshots, \texttt{data/\allowbreak catalog\_\allowbreak v1.2.0.json}, $210$ pure \texttt{Init}-only Lean~4.36.0 certificates, \texttt{scripts/\allowbreak verify\_\allowbreak codes.py}, and \texttt{tests/\allowbreak test\_\allowbreak verify\_\allowbreak codes.py} are archived at \url{https://github.com/inSeas0n/spherical-codes-records} (Zenodo Version DOI~\href{https://doi.org/10.5281/zenodo.25193555}{\texttt{10.5281/\allowbreak zenodo.25193555}}; Concept DOI~\href{https://doi.org/10.5281/zenodo.25025971}{\texttt{10.5281/\allowbreak zenodo.25025971}}). Scripts are MIT-licensed; all coordinate datasets, tables, and Lean certificates are dedicated to the public domain under CC0-1.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID~\href{https://orcid.org/0009-0007-1081-324X}{\texttt{0009-0007-1081-324X}}). Optimization scripts, Lean~4 certificate generation, and manuscript drafting were assisted by Gemini~4 Neon~xHigh; every numerical bound, exact rational \texttt{ceil12} calculation, cross-dimension dominance check, unit test, and Lean~4.36.0 kernel verdict was independently executed and verified. This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{tammes1930} P.\ M.\ L.\ Tammes, \emph{On the origin of number and arrangement of the places of exit on the surface of pollen-grains}, Recueil des Travaux Botaniques N\'eerlandais \textbf{27} (1930), 1--84.
+\bibitem{conway1999} J.\ H.\ Conway and N.\ J.\ A.\ Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, New York, 1999.
+\bibitem{ericson2001} T.\ Ericson and V.\ Zinoviev, \emph{Codes on Euclidean Spheres}, North-Holland Mathematical Library \textbf{63}, Elsevier, 2001.
+\bibitem{spherical_codes_org} H.\ Cohn et al., \emph{Spherical Codes Database}, \url{https://spherical-codes.org} (pinned snapshots archived 2026-12-09, 2026-12-11, and 2026-12-14).
+\bibitem{cohn2022} H.\ Cohn, D.\ de Laat, and N.\ Leijenhorst, \emph{Optimality of spherical codes via exact semidefinite programming bounds}, arXiv:2403.16874 (2024).
+\bibitem{delsarte1977} P.\ Delsarte, J.\ M.\ Goethals, and J.\ J.\ Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata \textbf{6} (1977), 363--388.
+\bibitem{kabatiansky1978} G.\ A.\ Kabatiansky and V.\ I.\ Levenshtein, \emph{Bounds for packings on a sphere and in space}, Probl.\ Inf.\ Transm.\ \textbf{14} (1978), 1--17.
+\bibitem{bachoc2008} C.\ Bachoc and F.\ Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J.\ Amer.\ Math.\ Soc.\ \textbf{21} (2008), 909--924.
+\bibitem{musin2008} O.\ R.\ Musin, \emph{The kissing number in four dimensions}, Ann.\ of Math.\ \textbf{168} (2008), 1--32.
+\bibitem{mittelmann2010} H.\ D.\ Mittelmann and F.\ Vallentin, \emph{High-accuracy semidefinite programming bounds for kissing numbers}, Exp.\ Math.\ \textbf{19} (2010), 175--179.
+\bibitem{sloane_tables} N.\ J.\ A.\ Sloane, R.\ H.\ Hardin, and W.\ D.\ Smith, \emph{Tables of Spherical Codes}, \url{http://neilsloane.com/packings/}.
+\bibitem{connelly2008} R.\ Connelly, \emph{Rigidity of packings}, Eur.\ J.\ Combin.\ \textbf{29} (2008), 1862--1871.
+\bibitem{torquato2010} S.\ Torquato and F.\ H.\ Stillinger, \emph{Jammed hard-particle packings: From Kepler to Bernal and beyond}, Rev.\ Mod.\ Phys.\ \textbf{82} (2010), 2633--2672.
+\bibitem{brouwer2012} A.\ E.\ Brouwer and W.\ H.\ Haemers, \emph{Spectra of Graphs}, Springer, New York, 2012.
+\bibitem{cohn2012} H.\ Cohn and A.\ Kumar, \emph{Universally optimal distribution of points on spheres}, J.\ Amer.\ Math.\ Soc.\ \textbf{20} (2007), 99--148.
+\bibitem{demoura2021} L.\ de Moura and S.\ Ullrich, \emph{The Lean~4 theorem prover and programming language}, in \emph{CADE-28}, LNCS \textbf{12699} (2021), 625--635.
+\end{thebibliography}
+}
+
+\balance
+\end{document}

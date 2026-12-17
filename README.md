@@ -53,6 +53,7 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 
 ## Deep-Dive Documentation
 
+- **[7-Page `CC-BY-4.0` Preprint PDF](https://jordanendres.com/papers/spherical-codes-records.pdf)** ([`paper/main.tex`](paper/main.tex)) — Full v1.2.0 monograph covering all 105 KKT records, 4 $`K(d,p/q)`$ breakthroughs & 210 Lean proofs.
 - **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete 105-record KKT catalog, all 13 `v1.2.0` live breakthroughs, 17-dimension summary table, pinned baseline SHA-256 provenance, and `tier2_nonredundant/` separation policy.
 - **[`docs/PROOFS.md`](docs/PROOFS.md)** — Exact rational `ceil12` & non-redundancy audit architecture, KKT tolerances, standalone Pure-`Nat` Lean 4.36.0 positive + 1-ULP negative certificates, and sharded CI commands.
 - **[`llms.txt`](llms.txt) & [`AGENTS.md`](AGENTS.md)** — Machine discovery card (epistemic tiers, DOIs, key paths) and agent verification invariants.
@@ -88,4 +89,4 @@ python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8
 
 *AI Assistance Disclosure: Research tooling, optimization scripts, and Lean 4 certificate generation scripts are developed with AI assistance (**Gemini 4 Neon xHigh**); all 105 KKT records, exact rational checks, baseline comparisons, and 210 Lean 4.36.0 kernel proofs are independently machine-verified and human-reviewed.*
 
-*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.*
+*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.*
