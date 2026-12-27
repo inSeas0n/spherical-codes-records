@@ -8,9 +8,9 @@ project:
     v1.2.0 CC0-1.0 dataset of 105 KKT-optimal improved spherical codes across 17 dimensions
     strictly surpassing pinned spherical-codes.org envelopes, plus 63 tier-2 non-redundant
     codes (168 total). The Palomar Lake suite (lean/SphericalCodesRecords.lean and minimal-import
-    lean/Challenge.lean) restates and axiom-pins 12 constructive soundness, witness, baseline-beat,
-    and generalized kissing number K(12, 3/8) >= 218 threshold theorems strictly within
-    {propext, Quot.sound} over untouched lean/SphericalCert_d12_N218.lean, replayed across 5
+    lean/Challenge.lean) restates and axiom-pins all 18 constructive helper, soundness, witness,
+    baseline-beat, and generalized kissing number K(12, 3/8) >= 218 threshold theorems strictly
+    within {propext, Quot.sound} over untouched lean/SphericalCert_d12_N218.lean, replayed across 5
     independent kernels (Lean 4.36.0, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
     Accompanied by 104 companion standalone positive Pure-Nat certificates and 105 paired
     1-ULP failing negative controls (210 standalone Lean files total), audited via
@@ -78,8 +78,8 @@ status:
     Dual verification surface in Pure-Init Lean 4.36.0 (0 Mathlib, 0 sorryAx, 0 native_decide,
     0 Classical.choice): (1) 5-kernel Palomar Lake suite (lean/SphericalCodesRecords.lean +
     lean/Challenge.lean importing untouched lean/SphericalCert_d12_N218.lean) certifying the
-    v1.2.0 generalized kissing number breakthrough K(12, 3/8) >= 218 with 12 constructive
-    theorems strictly <= {propext, Quot.sound} (4/12 zero-axiom, 6/12 [propext], 2/12
+    v1.2.0 generalized kissing number breakthrough K(12, 3/8) >= 218 with all 18 constructive
+    theorems strictly <= {propext, Quot.sound} (7/18 zero-axiom, 9/18 [propext], 2/18
     [propext, Quot.sound]); (2) 104 companion standalone Pure-Nat exact-rational positive
     witness certificates and 105 paired 1-ULP tight failing negative controls (210 standalone
     Lean 4.36.0 files total across 17 dimensions), audited by scripts/verify_codes.py --check-lean.
@@ -92,6 +92,28 @@ status:
   challenge_file: "lean/Challenge.lean"
   verification_command: "cd lean && lake build && agy-verify publish-audit --repo spherical-codes-records --paranoid --palomar-ready --pretty"
   main_results:
+    - declaration: "dotNat_eq_list"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "sumFields_eq_list"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "toListNat_len"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "int_add_add_add_comm"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
     - declaration: "dotListInt_shift"
       file: "lean/SphericalCert_d12_N218.lean"
       sorry_count: 0
@@ -134,11 +156,22 @@ status:
       sorry_count: 0
       axioms: []
       comparator_config: "comparator.json"
+    - declaration: "witness_valid_all"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
     - declaration: "witness_all_nonzero"
       file: "lean/SphericalCert_d12_N218.lean"
       sorry_count: 0
       axioms:
         - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "witness_pairs_nat_ok"
+      file: "lean/SphericalCert_d12_N218.lean"
+      sorry_count: 0
+      axioms: []
       comparator_config: "comparator.json"
     - declaration: "witness_pairwise_dot_bound"
       file: "lean/SphericalCert_d12_N218.lean"

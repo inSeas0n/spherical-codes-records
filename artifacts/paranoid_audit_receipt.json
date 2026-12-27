@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.36.0"
+  ],
+  "repos_root": "..",
+  "site_root": "../jordanendres.com",
+  "include_staging": false,
+  "online": false,
+  "duration_ms": 25875,
+  "total_repos": 1,
+  "failed_repos": 0,
+  "repos": [
+    {
+      "repo": "spherical-codes-records",
+      "staging": false,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "full",
+      "sha256_verified": true,
+      "sha256_count": 416,
+      "lean_lexical_clean": true,
+      "lean_total_files": 212,
+      "lean_pos_files": 107,
+      "lean_neg_files": 105,
+      "lean_pos_theorems": 1682,
+      "comparator_hash": "8caff70df35e708620836b401a4805d699eba534545a92eac5750c02df5f07a3",
+      "kernels_passed": [
+        "con-leche",
+        "con-ron",
+        "lean-kernel-challenge",
+        "leanchecker-paranoid",
+        "nanoda_bin"
+      ],
+      "kernels_skipped": [
+        "lean4lean:incompatible_olean_header_v4.36.0"
+      ],
+      "paranoid_checked_files": 1,
+      "paranoid_theorems_checked": 18,
+      "palomar_ready": true,
+      "tex_files": 1,
+      "tex_thm_envs": 0,
+      "version": "1.2.0",
+      "version_doi": "10.5281/zenodo.25193555",
+      "concept_doi": "10.5281/zenodo.25025971",
+      "violations": []
+    }
+  ],
+  "site_violations": []
+}

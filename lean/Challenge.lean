@@ -10,10 +10,10 @@ certificates and 105 paired 1-ULP failing negative controls audited by `scripts/
 - Zero Mathlib imports, zero floats, zero `sorryAx`, zero `native_decide`, zero `Classical.choice`.
 - Definitional `rfl` checks unfolding core shifted-`Nat` parameters and helpers into primitive
   Lean `Init` types.
-- Unabbreviated `example` restatements covering all 12 headline soundness, witness, baseline-beat,
-  and `3/8` generalized kissing number threshold theorems.
+- Unabbreviated `example` restatements covering all 18 constructive helper, soundness, witness,
+  baseline-beat, and `3/8` generalized kissing number threshold theorems.
 - `#guard_msgs` `#print axioms` pins proving every theorem stays strictly within
-  `{propext, Quot.sound}` (`4/12` zero-axiom, `6/12` `[propext]`, `2/12` `[propext, Quot.sound]`).
+  `{propext, Quot.sound}` (`7/18` zero-axiom, `9/18` `[propext]`, `2/18` `[propext, Quot.sound]`).
 -/
 
 namespace SphericalCodesChallenge
@@ -38,8 +38,24 @@ example (u : ShiftedVec) :
     (toListNat u).length = certDim := rfl
 
 -- =============================================================================
--- 2. Unabbreviated headline theorem restatements (12 constructive theorems)
+-- 2. Unabbreviated theorem restatements (18 constructive theorems; 100% coverage)
 -- =============================================================================
+
+example (u v : ShiftedVec) :
+    dotNat u v = dotListNat (toListNat u) (toListNat v) :=
+  dotNat_eq_list u v
+
+example (u : ShiftedVec) :
+    sumFields u = sumListNat (toListNat u) :=
+  sumFields_eq_list u
+
+example (u : ShiftedVec) :
+    (toListNat u).length = certDim :=
+  toListNat_len u
+
+example (a b c d : Int) :
+    (a + b) + (c + d) = (a + c) + (b + d) :=
+  int_add_add_add_comm a b c d
 
 example (s : Nat) (xs ys : List Nat) (hlen : xs.length = ys.length) :
     dotInt (xs.map (fun (x : Nat) => (x : Int) - (s : Int)))
@@ -77,10 +93,16 @@ example (u v : ShiftedVec)
 example : witnessVecs.length = 218 :=
   witness_count
 
+example : checkAllValid witnessVecs witnessShifted = true :=
+  witness_valid_all
+
 example :
     ∀ (i : Nat) (hi : i < witnessVecs.length),
       witnessVecs[i].length = certDim ∧ 0 < dotInt witnessVecs[i] witnessVecs[i] :=
   witness_all_nonzero
+
+example : checkAllNatPairs witnessShifted = true :=
+  witness_pairs_nat_ok
 
 example :
     ∀ (i j : Nat) (hij : i < j) (hj : j < witnessVecs.length),
@@ -101,6 +123,22 @@ example : 3 * certQ < baselineCeil12 * 8 :=
 -- =============================================================================
 -- 3. Constructive axiom pins (fully-qualified; strictly <= {propext, Quot.sound})
 -- =============================================================================
+
+/-- info: 'dotNat_eq_list' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms dotNat_eq_list
+
+/-- info: 'sumFields_eq_list' does not depend on any axioms -/
+#guard_msgs in
+#print axioms sumFields_eq_list
+
+/-- info: 'toListNat_len' does not depend on any axioms -/
+#guard_msgs in
+#print axioms toListNat_len
+
+/-- info: 'int_add_add_add_comm' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms int_add_add_add_comm
 
 /-- info: 'dotListInt_shift' depends on axioms: [propext] -/
 #guard_msgs in
@@ -130,9 +168,17 @@ example : 3 * certQ < baselineCeil12 * 8 :=
 #guard_msgs in
 #print axioms witness_count
 
+/-- info: 'witness_valid_all' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms witness_valid_all
+
 /-- info: 'witness_all_nonzero' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms witness_all_nonzero
+
+/-- info: 'witness_pairs_nat_ok' does not depend on any axioms -/
+#guard_msgs in
+#print axioms witness_pairs_nat_ok
 
 /-- info: 'witness_pairwise_dot_bound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
