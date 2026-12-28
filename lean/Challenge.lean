@@ -196,4 +196,205 @@ example : 3 * certQ < baselineCeil12 * 8 :=
 #guard_msgs in
 #print axioms SphericalCodesRecords.baseline_d12_N218_gt_three_eighths
 
+-- =============================================================================
+-- 4. Exact-ℚ Fibered Sphere Packing LP Duality (`arXiv:2607.25254`, 20 theorems, ≤ {propext})
+-- =============================================================================
+
+open Spec.FiberedLp
+
+example : bw16E8Inst.nGrid = 4 := rfl
+example : bw16E8Inst.nModes = 4 := rfl
+example : a3ObstructionBound = RatQ.mkQ 289801 288000 := rfl
+
+example (a : RatQ) : RatQ.le a a :=
+  FiberedLpProofs.ratQ_le_refl a
+
+example (a b c : RatQ) (hab : RatQ.le a b) (hbc : RatQ.le b c) : RatQ.le a c :=
+  FiberedLpProofs.ratQ_le_trans a b c hab hbc
+
+example (a b c d : RatQ) (hab : RatQ.le a b) (hcd : RatQ.le c d) :
+    RatQ.le (RatQ.add a c) (RatQ.add b d) :=
+  FiberedLpProofs.ratQ_add_le_add a b c d hab hcd
+
+example (a b : RatQ) (ha : RatQ.le RatQ.zero a) (hb : RatQ.le RatQ.zero b) :
+    RatQ.le RatQ.zero (RatQ.mul a b) :=
+  FiberedLpProofs.ratQ_mul_nonneg a b ha hb
+
+example (charMat : List (List RatQ)) (nModes nGrid : Nat) (x y : List RatQ) :
+    RatQ.eqv
+      (sumRangeQ nModes (fun r => RatQ.mul (getQ y r) (fhatAt charMat nGrid x r)))
+      (sumRangeQ nGrid (fun j => RatQ.mul (muFromYAt charMat nModes y j) (getQ x j))) :=
+  FiberedLpProofs.ratQ_dot_eqv_transpose charMat nModes nGrid x y
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x) (hd : dualFeasible inst y mu) :
+    RatQ.eqv (RatQ.sub (primalObj x) (dualObj y)) (dualityGapSum inst x y mu) :=
+  FiberedLpProofs.fibered_lp_duality_gap_identity inst x y mu hwf hp hd
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x) (hd : dualFeasible inst y mu) :
+    RatQ.le (dualObj y) (primalObj x) :=
+  FiberedLpProofs.fibered_lp_weak_duality inst x y mu hwf hp hd
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x)
+    (hd : dualFeasible inst y mu) (hcs : compSlack inst x y mu) :
+    RatQ.eqv (primalObj x) (dualObj y) :=
+  FiberedLpProofs.fibered_lp_strong_duality_of_cs inst x y mu hwf hp hd hcs
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x)
+    (hd : dualFeasible inst y mu) (hcs : compSlack inst x y mu) :
+    (∀ x', primalFeasible inst x' → RatQ.le (primalObj x) (primalObj x')) ∧
+    (∀ y' mu', dualFeasible inst y' mu' → RatQ.le (dualObj y') (dualObj y)) :=
+  FiberedLpProofs.fibered_lp_optimality_of_cs inst x y mu hwf hp hd hcs
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x)
+    (hd : dualFeasible inst y mu) (heq : RatQ.eqv (primalObj x) (dualObj y)) :
+    compSlack inst x y mu :=
+  FiberedLpProofs.fibered_lp_cs_of_zero_gap inst x y mu hwf hp hd heq
+
+example (inst1 inst2 : FiberedLpInstance) (y mu : List RatQ)
+    (hnG : inst1.nGrid = inst2.nGrid) (hnM : inst1.nModes = inst2.nModes)
+    (hK : inst1.charMat = inst2.charMat)
+    (hsub : maskSubset inst1.inC inst2.inC inst1.nGrid)
+    (hd1 : dualFeasible inst1 y mu) :
+    dualFeasible inst2 y mu :=
+  FiberedLpProofs.fibered_lp_dual_monotone_C inst1 inst2 y mu hnG hnM hK hsub hd1
+
+example (inst : FiberedLpInstance) (x y mu : List RatQ)
+    (hwf : wfInstance inst) (hp : primalFeasible inst x) (hd : dualFeasible inst y mu) :
+    RatQ.le RatQ.zero (dualObj y) ∧ RatQ.le RatQ.zero (primalObj x) :=
+  FiberedLpProofs.fibered_lp_dual_obj_nonneg inst x y mu hwf hp hd
+
+example :
+    wfInstance bw16E8Inst ∧
+    primalFeasible bw16E8Inst bw16E8Primal ∧
+    dualFeasible bw16E8Inst bw16E8DualY bw16E8DualMu ∧
+    compSlack bw16E8Inst bw16E8Primal bw16E8DualY bw16E8DualMu ∧
+    RatQ.eqv (primalObj bw16E8Primal) RatQ.one ∧
+    RatQ.eqv (dualObj bw16E8DualY) RatQ.one ∧
+    RatQ.eqv (RatQ.mul (dualObj bw16E8DualY) bw16AmbientDensity) (RatQ.mkQ 1 16) :=
+  FiberedLpProofs.fibered_bw16_e8_dual_tight
+
+example :
+    (∀ x, primalFeasible bw16E8Inst x → RatQ.le RatQ.one (primalObj x)) ∧
+    (∀ y mu, dualFeasible bw16E8Inst y mu → RatQ.le (dualObj y) RatQ.one) :=
+  FiberedLpProofs.fibered_bw16_e8_primal_lower_bound
+
+example :
+    wfInstance a3ObstructionInst ∧
+    dualFeasible a3ObstructionInst a3ObstructionDualY a3ObstructionDualMu ∧
+    RatQ.eqv (dualObj a3ObstructionDualY) a3ObstructionBound ∧
+    RatQ.lt RatQ.one (dualObj a3ObstructionDualY) :=
+  FiberedLpProofs.fibered_a3_obstruction_gt_one
+
+example (x : List RatQ) (hp : primalFeasible a3ObstructionInst x) :
+    RatQ.lt RatQ.one (primalObj x) ∧ ¬ RatQ.le (primalObj x) RatQ.one :=
+  FiberedLpProofs.fibered_a3_no_primal_le_one x hp
+
+example :
+    (wfInstanceB bw16E8Inst = true ∧
+     primalFeasibleB bw16E8Inst bw16E8Primal = true ∧
+     dualFeasibleB bw16E8Inst bw16E8DualY bw16E8DualMu = true ∧
+     compSlackB bw16E8Inst bw16E8Primal bw16E8DualY bw16E8DualMu = true) ∧
+    (wfInstanceB a3ObstructionInst = true ∧
+     dualFeasibleB a3ObstructionInst a3ObstructionDualY a3ObstructionDualMu = true ∧
+     RatQ.ltB RatQ.one (dualObj a3ObstructionDualY) = true) :=
+  FiberedLpProofs.fibered_nonvacuity_witness
+
+example : ¬ dualFeasible bw16E8Inst mutantForbiddenSupportDualY mutantForbiddenSupportDualMu :=
+  FiberedLpProofs.fibered_mutant_01_forbidden_support_disproved
+
+example : ¬ dualFeasible bw16E8Inst mutantNegSpectrumDualY mutantNegSpectrumDualMu :=
+  FiberedLpProofs.fibered_mutant_02_neg_spectrum_disproved
+
+example : ¬ primalFeasible bw16E8Inst mutantPositiveOnCPrimal :=
+  FiberedLpProofs.fibered_mutant_03_pos_on_C_disproved
+
+-- =============================================================================
+-- 5. Fibered LP Axiom Pins (strictly ≤ {propext}; 0 Classical.choice, 0 Quot.sound)
+-- =============================================================================
+
+/-- info: 'FiberedLpProofs.ratQ_le_refl' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.ratQ_le_refl
+
+/-- info: 'FiberedLpProofs.ratQ_le_trans' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.ratQ_le_trans
+
+/-- info: 'FiberedLpProofs.ratQ_add_le_add' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.ratQ_add_le_add
+
+/-- info: 'FiberedLpProofs.ratQ_mul_nonneg' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.ratQ_mul_nonneg
+
+/-- info: 'FiberedLpProofs.ratQ_dot_eqv_transpose' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.ratQ_dot_eqv_transpose
+
+/-- info: 'FiberedLpProofs.fibered_lp_duality_gap_identity' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_duality_gap_identity
+
+/-- info: 'FiberedLpProofs.fibered_lp_weak_duality' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_weak_duality
+
+/-- info: 'FiberedLpProofs.fibered_lp_strong_duality_of_cs' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_strong_duality_of_cs
+
+/-- info: 'FiberedLpProofs.fibered_lp_optimality_of_cs' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_optimality_of_cs
+
+/-- info: 'FiberedLpProofs.fibered_lp_cs_of_zero_gap' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_cs_of_zero_gap
+
+/-- info: 'FiberedLpProofs.fibered_lp_dual_monotone_C' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_dual_monotone_C
+
+/-- info: 'FiberedLpProofs.fibered_lp_dual_obj_nonneg' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_lp_dual_obj_nonneg
+
+/-- info: 'FiberedLpProofs.fibered_bw16_e8_dual_tight' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_bw16_e8_dual_tight
+
+/-- info: 'FiberedLpProofs.fibered_bw16_e8_primal_lower_bound' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_bw16_e8_primal_lower_bound
+
+/-- info: 'FiberedLpProofs.fibered_a3_obstruction_gt_one' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_a3_obstruction_gt_one
+
+/-- info: 'FiberedLpProofs.fibered_a3_no_primal_le_one' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_a3_no_primal_le_one
+
+/-- info: 'FiberedLpProofs.fibered_nonvacuity_witness' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_nonvacuity_witness
+
+/-- info: 'FiberedLpProofs.fibered_mutant_01_forbidden_support_disproved' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_mutant_01_forbidden_support_disproved
+
+/-- info: 'FiberedLpProofs.fibered_mutant_02_neg_spectrum_disproved' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_mutant_02_neg_spectrum_disproved
+
+/-- info: 'FiberedLpProofs.fibered_mutant_03_pos_on_C_disproved' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FiberedLpProofs.fibered_mutant_03_pos_on_C_disproved
+
 end SphericalCodesChallenge

@@ -195,6 +195,121 @@ status:
       sorry_count: 0
       axioms: []
       comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.ratQ_le_refl"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.ratQ_le_trans"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.ratQ_add_le_add"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.ratQ_mul_nonneg"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.ratQ_dot_eqv_transpose"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_duality_gap_identity"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_weak_duality"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_strong_duality_of_cs"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_optimality_of_cs"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_cs_of_zero_gap"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_dual_monotone_C"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_lp_dual_obj_nonneg"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_bw16_e8_dual_tight"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_bw16_e8_primal_lower_bound"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_a3_obstruction_gt_one"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_a3_no_primal_le_one"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_nonvacuity_witness"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_mutant_01_forbidden_support_disproved"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_mutant_02_neg_spectrum_disproved"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "FiberedLpProofs.fibered_mutant_03_pos_on_C_disproved"
+      file: "lean/FiberedLpProofs.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
 
 alignment:
   notes: >-

@@ -1,13 +1,19 @@
 import SphericalCert_d12_N218
+import Spec.FiberedLpSpec
+import FiberedLpProofs
 
 /-!
-# Spherical Codes Records — Palomar Umbrella Module (`D = 12, N = 218`, `K(12, 3/8) >= 218`)
+# Spherical Codes Records — Palomar Umbrella Module (`D = 12, N = 218`, `K(12, 3/8) >= 218` + `arXiv:2607.25254` Fibered LP Duality)
 
-Pure-`Init` Lean 4.36.0 umbrella module wrapping the untouched standalone exact-rational
-witness certificate `SphericalCert_d12_N218.lean` (v1.2.0 generalized kissing number
-breakthrough strictly crossing `cos = 3/8 = 0.375` over the pinned 2026-12-14
-`spherical-codes.org` envelope `0.375188838666`), plus two zero-axiom rational threshold
-lemmas proving `certP / certQ < 3 / 8 < baselineCeil12 / certQ`.
+Pure-`Init` Lean 4.36.0 umbrella module wrapping:
+1. Untouched standalone exact-rational witness certificate `SphericalCert_d12_N218.lean`
+   (`K(12, 3/8) >= 218`, strictly crossing `3/8 = 0.375` over pinned 2026-12-14 envelope
+   `0.375188838666`), plus two zero-axiom rational threshold lemmas.
+2. Tier-1 `Spec.FiberedLpSpec` & `FiberedLpProofs` formalizing exact-ℚ finite-grid
+   `C`-constrained fibered sphere packing LP duality (`arXiv:2607.25254`, 2026):
+   20 public flagship theorems strictly `≤ {propext}` (`0` `Classical.choice`, `0` `Quot.sound`),
+   including `BW_16 / E_8` fiber optimality (`P = D = 1`) and Cohn-Rajagopal `D_5 / A_3`
+   strict `> 1` LP obstruction (`289801 / 288000 > 1`).
 -/
 
 namespace SphericalCodesRecords

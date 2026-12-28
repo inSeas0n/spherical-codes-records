@@ -1,0 +1,32 @@
+{
+  "schema": "geo06_record_certificate_v1",
+  "release": "1.3.0",
+  "source_wave": "W88-B2",
+  "record_type": "generalized_kissing_and_packing_record",
+  "record_broken": "K(14, 3/10): 191 -> 192",
+  "d": 14,
+  "n": 192,
+  "p_num": 3,
+  "q_den": 10,
+  "scale_m": 20000,
+  "exact_ceil12_int": 299477022614,
+  "exact_ceil12_str": "0.299477022614",
+  "max_pos_cos_sq_str": "2870082392834405/32001280086662172",
+  "min_int_slack_vs_alpha": 5016407482595240,
+  "pairs_checked": 18336,
+  "worst_pair": [
+    140,
+    184
+  ],
+  "arb100_int_ball": "[0.2994770226139292690712572582553675965259018151558041706695216590911380155131892888156944498155119865 +/- 4.08e-101]",
+  "live_env_ceil12_int": 300058634650,
+  "live_env_src": "2026-12-27/28 spherical-codes.org monotone (D=14, M=193)",
+  "catalog_v120_ceil12_int": 300259262823,
+  "delta_vs_live_env_exact": -0.000581612036,
+  "delta_vs_alpha_exact": -0.000522977386,
+  "lean_pos": "lean/SphericalCert_geo06_d14_N192.lean",
+  "lean_neg": "lean/SphericalCert_geo06_d14_N192_Neg.lean",
+  "witness_int_sha256": "b4afd940370f8c509f22f8b542f6d95b608505065335cdf3523b21068b776ce6",
+  "unit_txt_sha256": "7431f50ff0a3533a48cd0b057b997bf8bc753bb388b87fdff61400916ffb1bee",
+  "upstream_w88_witness_sha256": "b4afd940370f8c509f22f8b542f6d95b608505065335cdf3523b21068b776ce6"
+}

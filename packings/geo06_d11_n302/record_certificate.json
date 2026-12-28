@@ -1,0 +1,32 @@
+{
+  "schema": "geo06_record_certificate_v1",
+  "release": "1.3.0",
+  "source_wave": "W92-5",
+  "record_type": "spherical_packing_world_record",
+  "record_broken": "D=11, N=302 spherical packing: 0.455573664817 -> 0.455292152500",
+  "kissing_5o11_status": "HOLD (0.455292152500 > 5/11 = 0.454545454545)",
+  "d": 11,
+  "n": 302,
+  "target_env_p": 455573664817,
+  "target_env_q": 1000000000000,
+  "scale_m": 100000,
+  "exact_ceil12_int": 455292152500,
+  "exact_ceil12_str": "0.455292152500",
+  "max_pos_cos_sq_str": "2961300916330171807/14285722556752940007",
+  "min_int_slack_vs_live_env": 25642009593919729537766297444109172150961,
+  "pairs_checked": 45451,
+  "worst_pair": [
+    87,
+    185
+  ],
+  "arb100_int_ball": "[0.4552921524991543461879388512864874832553790154165388722936792816655410984706902871857133315020211051 +/- 4.16e-101]",
+  "live_env_ceil12_int": 455573664817,
+  "live_env_src": "2026-12-28 spherical-codes.org monotone (D=11, M=307)",
+  "live_plain_sha256": "c441fbd659856e05e9d9df43f972806fad3cbd9112c88a6795ee9cd6618e878b",
+  "catalog_v120_ceil12_int": 618478072358,
+  "delta_vs_live_env_exact": -0.000281512317,
+  "lean_pos": "lean/SphericalCert_geo06_d11_N302.lean",
+  "lean_neg": "lean/SphericalCert_geo06_d11_N302_Neg.lean",
+  "witness_int_sha256": "69a4f386b65068960036df80eba2a60b4ccaf312a38ea4bea6e8bdd5013a528d",
+  "unit_txt_sha256": "db90669e192690b35a489982e83d0d63c1d58807d6e6453f4a13d05d003f576f"
+}

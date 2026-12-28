@@ -20,7 +20,27 @@
     "witness_pairwise_dot_bound",
     "bound_beats_baseline",
     "SphericalCodesRecords.kissing_threshold_d12_N218_lt_three_eighths",
-    "SphericalCodesRecords.baseline_d12_N218_gt_three_eighths"
+    "SphericalCodesRecords.baseline_d12_N218_gt_three_eighths",
+    "FiberedLpProofs.ratQ_le_refl",
+    "FiberedLpProofs.ratQ_le_trans",
+    "FiberedLpProofs.ratQ_add_le_add",
+    "FiberedLpProofs.ratQ_mul_nonneg",
+    "FiberedLpProofs.ratQ_dot_eqv_transpose",
+    "FiberedLpProofs.fibered_lp_duality_gap_identity",
+    "FiberedLpProofs.fibered_lp_weak_duality",
+    "FiberedLpProofs.fibered_lp_strong_duality_of_cs",
+    "FiberedLpProofs.fibered_lp_optimality_of_cs",
+    "FiberedLpProofs.fibered_lp_cs_of_zero_gap",
+    "FiberedLpProofs.fibered_lp_dual_monotone_C",
+    "FiberedLpProofs.fibered_lp_dual_obj_nonneg",
+    "FiberedLpProofs.fibered_bw16_e8_dual_tight",
+    "FiberedLpProofs.fibered_bw16_e8_primal_lower_bound",
+    "FiberedLpProofs.fibered_a3_obstruction_gt_one",
+    "FiberedLpProofs.fibered_a3_no_primal_le_one",
+    "FiberedLpProofs.fibered_nonvacuity_witness",
+    "FiberedLpProofs.fibered_mutant_01_forbidden_support_disproved",
+    "FiberedLpProofs.fibered_mutant_02_neg_spectrum_disproved",
+    "FiberedLpProofs.fibered_mutant_03_pos_on_C_disproved"
   ],
   "permitted_axioms": [
     "propext",
@@ -30,12 +50,15 @@
   "lake_dir": "lean",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "challenge_file": "lean/Challenge.lean",
-  "comparator_hash": "8caff70df35e708620836b401a4805d699eba534545a92eac5750c02df5f07a3",
+  "comparator_hash": "0e4b26de8b76e3cf34adcff542bd9b24e4b08686ab2f1bc60951689fa7fa6c05",
   "file_sha256": {
-    "lean/Challenge.lean": "a7c6fa0c0d72af7bfd41db1abfa0222fd5d3042e78945d03faf5140d64409d02",
-    "lean/SphericalCodesRecords.lean": "e803bf3e270f41ef2d00bce337a30c169923bebb9b3ba955838bb159192537a6",
+    "lean/Challenge.lean": "3938601b759cfd567b21c4dbda22ba1df9a655e586b3b48b47d7b181adcbd3ef",
+    "lean/SphericalCodesRecords.lean": "31bb872d3076fbfd8730f5055f118024928182e645c26d120c1ef5f7a5b6ee91",
+    "lean/Spec/FiberedLpSpec.lean": "02d40bc06f4febaf1c40413beba16e444ebc4d017b7ff26ebc4bc19298d385a7",
+    "lean/FiberedLpProofs.lean": "8311ce02e308b31a7e3d30d6611508dcca14f6e587eba18e34f75c8a4fe8ca53",
+    "lean/VerifyAxioms.lean": "a2b8a639845a8f169e7d1f5b8dd3df4da0174fa358c99574ee72d6633610e365",
     "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
-    "lean/lakefile.toml": "f1239b1ddebc778120eb1ba334549ee089f8d0caf0d2242393026f6db4f9c453",
+    "lean/lakefile.toml": "1cb14bc3329fd3c4c58fdf15bc6bc997c75825ce398d76952d8310edf16e4111",
     "lean/lake-manifest.json": "29d1b9e6906f69a4db13608a0e9084b0c9a6f0c860cec139a09766fae3181479"
   },
   "paranoid_kernel_receipt": {
@@ -50,8 +73,8 @@
     "kernels_skipped": [
       "lean4lean:incompatible_olean_header_v4.36.0"
     ],
-    "paranoid_theorems_checked": 18,
-    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 18 Challenge.lean theorems (100% unique theorem coverage across all 107 positive Lean files / 1,682 declarations) over SphericalCert_d12_N218 (K(12, 3/8) >= 218) replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "paranoid_theorems_checked": 38,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 38 Challenge.lean theorems (18 SphericalCert_d12_N218 K(12,3/8)>=218 theorems <= {propext, Quot.sound} + 20 arXiv:2607.25254 Fibered LP Duality theorems <= {propext}, 0 Quot.sound, all statement definitions in Tier-1 Spec/FiberedLpSpec.lean) replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, con-ron, and Palomar Kernel #6 PASS_TRUSTED_CLOSURE.",
     "verify_command": "agy-verify publish-audit --repo spherical-codes-records --paranoid --palomar-ready --pretty"
   }
 }

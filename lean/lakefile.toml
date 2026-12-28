@@ -9,6 +9,13 @@ warningAsError = true
 name = "SphericalCert_d12_N218"
 
 [[lean_lib]]
+name = "Spec"
+roots = ["Spec.FiberedLpSpec"]
+
+[[lean_lib]]
+name = "FiberedLpProofs"
+
+[[lean_lib]]
 name = "SphericalCodesRecords"
 
 [[lean_lib]]
