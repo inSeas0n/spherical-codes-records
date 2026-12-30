@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/spherical-codes-records/releases"><img src="https://img.shields.io/github/v/release/inSeas0n/spherical-codes-records?style=flat-square&color=01ad57&label=Release" alt="Release v1.3.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.25025971"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025971-01ad57?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25784361"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25784361-01ad57?style=flat-square" alt="v1.3.0 Archival DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025971"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025971-0d7a44?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/spherical-codes-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/spherical-codes-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-3085ff?style=flat-square" alt="License: MIT / CC0-1.0"></a>
   <a href="https://jordanendres.com/records#spherical-codes"><img src="https://img.shields.io/badge/Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
@@ -64,7 +65,7 @@ pytest -q tests/test_v13_geo06_records.py tests/test_fibered_lp_parity.py
 ## Citation
 
 **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · `jdendres93@gmail.com`)<br>
-**DOIs:** Concept [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971) *(primary until `v1.3.0` mint)* · Prior: `v1.2.0` [`25193555`](https://doi.org/10.5281/zenodo.25193555), `v1.1.0` [`25107970`](https://doi.org/10.5281/zenodo.25107970), `v1.0.1` [`25025972`](https://doi.org/10.5281/zenodo.25025972) · Target: [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT](https://hdl.handle.net/1721.1/153543)) · Metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
+**DOIs:** `v1.3.0` [`10.5281/zenodo.25784361`](https://doi.org/10.5281/zenodo.25784361) · Concept [`10.5281/zenodo.25025971`](https://doi.org/10.5281/zenodo.25025971) · Prior: `v1.2.0` [`25193555`](https://doi.org/10.5281/zenodo.25193555), `v1.1.0` [`25107970`](https://doi.org/10.5281/zenodo.25107970), `v1.0.1` [`25025972`](https://doi.org/10.5281/zenodo.25025972) · Target: [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT](https://hdl.handle.net/1721.1/153543)) · Metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
 
 <details>
 <summary><strong>BibTeX (v1.3.0)</strong></summary>
@@ -77,8 +78,8 @@ pytest -q tests/test_v13_geo06_records.py tests/test_fibered_lp_parity.py
   month        = dec,
   version      = {1.3.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25025971},
-  url          = {https://doi.org/10.5281/zenodo.25025971}
+  doi          = {10.5281/zenodo.25784361},
+  url          = {https://doi.org/10.5281/zenodo.25784361}
 }
 ```
 

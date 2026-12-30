@@ -4,8 +4,11 @@ type: dataset
 title: "Improved Spherical Codes Across 17 Dimensions: 105 KKT Records, GEO-06 World Records, and Pure-Init Lean 4.36.0 Fibered LP Duality"
 version: "1.3.0"
 date-released: "2026-12-30"
-doi: "10.5281/zenodo.25025971"
+doi: "10.5281/zenodo.25784361"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25784361"
+    description: "Zenodo archival DOI for v1.3.0 release"
   - type: doi
     value: "10.5281/zenodo.25025971"
     description: "Zenodo concept DOI representing all versions (primary until v1.3.0 DOI is minted)"

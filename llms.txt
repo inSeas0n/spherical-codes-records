@@ -1,7 +1,7 @@
 # spherical-codes-records (v1.3.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/spherical-codes-records | Showcase: https://jordanendres.com/records#spherical-codes
-# Concept DOI (primary, v1.3.0 pending mint): https://doi.org/10.5281/zenodo.25025971 | Prior v1.2.0 DOI: https://doi.org/10.5281/zenodo.25193555
+# DOI (v1.3.0): https://doi.org/10.5281/zenodo.25784361 | Concept DOI: https://doi.org/10.5281/zenodo.25025971 | Prior v1.2.0: https://doi.org/10.5281/zenodo.25193555
 # Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0
 # Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL, PALOMAR_5_KERNEL
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
