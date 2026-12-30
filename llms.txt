@@ -1,25 +1,31 @@
-# spherical-codes-records (v1.2.0) — Machine Discovery Card (llms.txt)
+# spherical-codes-records (v1.3.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/spherical-codes-records | Showcase: https://jordanendres.com/records#spherical-codes
-# Version DOI: https://doi.org/10.5281/zenodo.25193555 | Concept DOI: https://doi.org/10.5281/zenodo.25025971
+# Concept DOI (primary, v1.3.0 pending mint): https://doi.org/10.5281/zenodo.25025971 | Prior v1.2.0 DOI: https://doi.org/10.5281/zenodo.25193555
 # Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0
-# Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL
+# Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL, PALOMAR_5_KERNEL
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
 
 ## Summary
-- Pitch: 105 KKT-locked improved spherical codes across 17 dimensions beating spherical-codes.org
-- Verified Headline: 105 KKT codes (17 dims) · 210 Lean proofs
-- External Status: 105/105 KKT verified vs spherical-codes.org (4 K(d,p/q) leaps, CC0-1.0)
+- Pitch: 2 v1.3.0 GEO-06 world records ((11, 302) & K(14, 3/10) >= 192), Pure-Init Lean 4.36.0 Fibered LP duality (arXiv:2607.25254), and 105 KKT-locked spherical codes across 17 dimensions beating spherical-codes.org
+- Verified Headline: 2 GEO-06 world records + 105 KKT codes (17 dims) · 20 Fibered LP theorems · 222 Lean 4.36.0 files (112 pos + 110 neg, 1,798 pos theorems, 38 Palomar 5-kernel theorems)
+- External Status: 105/105 KKT + 2/2 GEO-06 exact integer & Arb100 verified vs spherical-codes.org (5 K(d,p/q) leaps, 64/64 LP golden vectors, CC0-1.0)
 
 ## Commands
 - Primary Verify: `python3 scripts/verify_codes.py --check-sha256`
-- Lean Kernel Check (leanprover/lean4:v4.36.0): `python3 scripts/verify_codes.py --all --jobs 8`
+- v1.3.0 GEO-06 & Fibered LP Parity: `pytest -q tests/test_v13_geo06_records.py tests/test_fibered_lp_parity.py`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `(cd lean && lake build) && python3 scripts/verify_codes.py --check-sha256 --check-lean --jobs 8`
 
 ## Key Paths
+- `data/catalog_v1.3.0.json`
+- `packings/geo06_d11_n302/`
+- `packings/geo06_d14_n192/`
+- `lean/FiberedLpProofs.lean`
+- `lean/VerifyAxioms.lean`
 - `scripts/verify_codes.py`
 - `codes/`
-- `lean/`
 - `tests/`
+- `artifacts/paranoid_audit_receipt.json`
 - `SHA256SUMS.txt`
 
 ## Constellation Links

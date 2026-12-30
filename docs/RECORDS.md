@@ -1,14 +1,45 @@
-# Spherical Codes Record Catalog (`v1.2.0`: 105 KKT Records + 63 Tier-2)
+# Spherical Codes Record Catalog (`v1.3.0`: 2 GEO-06 World Records + 105 KKT Records + 63 Tier-2)
 
-Companion record catalog offloaded from [`../README.md`](../README.md). All coordinate files (`codes/`), pinned baselines (`baseline/`), tables (`data/`), and Lean 4.36.0 proofs (`lean/`) are dedicated to the public domain under [`CC0-1.0`](../LICENSE-DATA-CC0). Target upstream archive: [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543)).
+Companion record catalog offloaded from [`../README.md`](../README.md). All coordinate files (`packings/`, `codes/`), pinned baselines (`baseline/`), tables (`data/`), and Lean 4.36.0 proofs (`lean/`) are dedicated to the public domain under [`CC0-1.0`](../LICENSE-DATA-CC0). Target upstream archive: [spherical-codes.org](https://spherical-codes.org/) ([DSpace@MIT 1721.1/153543](https://hdl.handle.net/1721.1/153543)).
 
 ## Release Provenance & Pinned Baselines
 
+- **`v1.3.0` (2 `GEO-06` certified world records + Pure-`Init` Lean 4.36.0 Fibered LP duality):** Verified against the pinned **December 28, 2026** `spherical-codes.org/plain` snapshot (`SHA-256: c441fbd659856e05e9d9df43f972806fad3cbd9112c88a6795ee9cd6618e878b`, catalog [`data/catalog_v1.3.0.json`](../data/catalog_v1.3.0.json)). Adds exact integer + Arb 100-digit + standalone Pure-`Init` Lean 4.36.0 certificates for **`K(14, 3/10) >= 192`** (`geo06_d14_n192`, upgrading `v1.2.0` `(14, 192)`) and **`(11, 302)`** (`geo06_d11_n302`), records `3` Wave-2 HOLD cells (`K(12, 4/11)`, `K(15, 1/3)`, `K(17, 2/11)`), and adds the Pure-`Init` Lean 4.36.0 formalization of Fibered LP duality (`arXiv:2607.25254`, `20` public theorems `<= {propext}`, `64` golden vectors, `3` failing negative controls, bringing the Palomar 5-kernel suite to `38` theorems across `222` total Lean files: `112` positive + `110` negative, `1,798` positive theorems).
 - **`v1.2.0` (13 new strictly KKT-locked live beats across 4 new dimensions `D = 7, 11, 14, 15` plus `D = 8, 12, 13`):** Verified against pinned **December 14, 2026** table (`baseline/plain_2026-12-14_e4f289351936.txt`, `SHA-256: e4f28935193622a0c1411b5eba29eafbaedbb17a599c1bdfa2aa101bd198dc23`), featuring **four generalized kissing number $`K(d, p/q)`$ breakthroughs** (`K(7, 7/10): 465 → 466`, `K(12, 3/8): 217 → 218`, and `K(13, 5/12): 421 → 422 → 424` triple jump with `-0.004848` gain), an exact algebraic `3/7` record at `(14, 606)` (`25,588` stressed edges), and every code locked to `kkt_res <= 1.03e-11`, `comp_slack <= 5.80e-15`.
 - **`v1.1.0` (11 strictly KKT-locked live cliff beats):** Verified against pinned **December 11, 2026** table (`baseline/plain_2026-12-11_85a655d4dc40.txt`, `SHA-256: 85a655d4dc40e2a31840350d690d64bb1e2a20940cbf3f44f3d61808fc0aa889`) across `D = 8, 10, 13, 20, 21, 26`, with gains up to `-0.005463` at `(8, 398)` and every code certified to `kkt_res <= 6.80e-13`.
 - **`v1.0.1` (81 KKT upload-ready + 63 tier-2 archival):** Verified against pinned **December 9, 2026** table (`baseline/plain_2026-12-09_03550a3bc54f.txt`, `SHA-256: 03550a3bc54fe29bd1074b53f2453d67f3bb9cdbaeaea30a617a57d22abd431b`) across `D = 8, 12, 16, 17, 18, 21, 24, 25, 31`.
 
-> **Why `tier2_nonredundant/` (63 codes) is separated from `kkt_upload_ready/` (105 codes):** `spherical-codes.org` warns that references for codes not optimized to 12 digits may be replaced. Only the **105 KKT-locked codes** are designated for table upload; the 63 non-KKT codes are preserved separately in [`../codes/tier2_nonredundant/`](../codes/tier2_nonredundant/) as open archival baselines for further polishing.
+> **Why `tier2_nonredundant/` (63 codes) is separated from `kkt_upload_ready/` (105 codes):** `spherical-codes.org` warns that references for codes not optimized to 12 digits may be replaced. Only the **105 KKT-locked codes** (plus the two exact integer-certified `v1.3.0` `GEO-06` witnesses in `packings/`) are designated as certified records; the 63 non-KKT codes are preserved separately in [`../codes/tier2_nonredundant/`](../codes/tier2_nonredundant/) as open archival baselines for further polishing.
+
+---
+
+## New in `v1.3.0` (`GEO-06` Certified World Records & Fibered LP Duality)
+
+### 1. Certified `GEO-06` World Records (`2` Packings, `4` Standalone Lean 4.36.0 Proofs)
+
+Each `v1.3.0` `GEO-06` witness is stored as an exact integer lattice configuration (`witness_int.json`) alongside normalized coordinates (`spherical_*_geo06.txt`), an Arb 100-digit ball receipt (`record_certificate.json`), and a paired Pure-`Init` Lean 4.36.0 positive witness and 1-ULP tight negative control:
+
+| `(D, N)` | Wave / Record | Files | Dec 28 Live Env `ceil12` | **New Exact `ceil12`** | **Δ vs Live Env** | Scale `m` / Pairs | Lean 4.36.0 |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `(14, 192)` | `W88-B2` · $`K(14, 3/10): 191 \to 192`$ (upgrades `v1.2.0` `0.300259262823`) | [`spherical_14_192_geo06.txt`](../packings/geo06_d14_n192/spherical_14_192_geo06.txt) · [`cert`](../packings/geo06_d14_n192/record_certificate.json) | `0.300058634650` `(14, 193)` | **`0.299477022614`** | **`-0.000581612`** (`-0.000522977` vs `3/10`) | `20,000` / `18,336` | [`Pos`](../lean/SphericalCert_geo06_d14_N192.lean) / [`Neg`](../lean/SphericalCert_geo06_d14_N192_Neg.lean) |
+| `(11, 302)` | `W92-5` · Spherical packing world record ($`K(11, 5/11)`$ HOLD) | [`spherical_11_302_geo06.txt`](../packings/geo06_d11_n302/spherical_11_302_geo06.txt) · [`cert`](../packings/geo06_d11_n302/record_certificate.json) | `0.455573664817` `(11, 307)` | **`0.455292152500`** | **`-0.000281512`** | `100,000` / `45,451` | [`Pos`](../lean/SphericalCert_geo06_d11_N302.lean) / [`Neg`](../lean/SphericalCert_geo06_d11_N302_Neg.lean) |
+
+Exact squared-cosine maxima (`max_pos_cos_sq`):
+- **`geo06_d14_n192`:** `2870082392834405 / 32001280086662172` (worst pair `(140, 184)`, witness SHA-256 `b4afd940370f8c509f22f8b542f6d95b608505065335cdf3523b21068b776ce6`).
+- **`geo06_d11_n302`:** `2961300916330171807 / 14285722556752940007` (worst pair `(87, 185)`, witness SHA-256 `69a4f386b65068960036df80eba2a60b4ccaf312a38ea4bea6e8bdd5013a528d`).
+
+### 2. Wave-2 Audited HOLD Cells (`3` Cells in `catalog_v1.3.0.json`)
+
+| Cell | `(D, N)` | Verdict | Dec 28 Live Env `ceil12` | Best Exact `ceil12` | Contacts / DOF |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `K(12, 4/11)` | `(12, 211)` | `HOLD` | `0.364287811959` | `0.364287813245` | `0/2255` |
+| `K(15, 1/3)` | `(15, 321)` | `HOLD` | `0.337974300555` | `0.337974302060` | `0/4389` |
+| `K(17, 2/11)` | `(17, 113)` | `HOLD` | `0.184252183279` | `0.184252184666` | `0/1672` |
+
+### 3. Pure-`Init` Lean 4.36.0 Fibered LP Duality (`arXiv:2607.25254`)
+
+- **Formalization Modules:** Tier-1 specification [`lean/Spec/FiberedLpSpec.lean`](../lean/Spec/FiberedLpSpec.lean), proofs [`lean/FiberedLpProofs.lean`](../lean/FiberedLpProofs.lean) (`20` public theorems: `5/20` zero-axiom, `15/20` `[propext]`, `0 Quot.sound`, `0 Classical.choice`), and axiom pinning [`lean/VerifyAxioms.lean`](../lean/VerifyAxioms.lean) (`38` total Palomar 5-kernel theorems combining `18` `K(12, 3/8) >= 218` + `20` Fibered LP theorems).
+- **Parity & Negative Controls:** `64` deterministic golden vectors ([`artifacts/fibered_lp_golden_vectors.json`](../artifacts/fibered_lp_golden_vectors.json), `32` feasible/tight + `32` infeasible/obstruction, exact `0.0` drift against Python `Fraction`), `3` isolated TempDir mutants (`tests/test_fibered_lp_parity.py`), and `3` failing Lean 4.36.0 kernel negative controls ([`neg_fibered_01.lean`](../lean/neg/neg_fibered_01.lean), [`neg_fibered_02.lean`](../lean/neg/neg_fibered_02.lean), [`neg_fibered_03.lean`](../lean/neg/neg_fibered_03.lean)).
 
 ---
 

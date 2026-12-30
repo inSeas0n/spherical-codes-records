@@ -1,6 +1,8 @@
 {
-  "title": "One Hundred Five KKT-Optimal Improved Spherical Codes Across 17 Dimensions with 210 Lean 4.36.0 Kernel Certificates",
-  "description": "Archival v1.2.0 public-domain (CC0-1.0) dataset and machine-checked Lean 4.36.0 formal proofs for 105 KKT-optimal (kkt_res <= 7.66e-8; all 13 new v1.2.0 records <= 1.03e-11, comp_slack <= 5.80e-15) improved spherical codes across 17 dimensions (D = 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 24, 25, 26, 31) strictly surpassing the pinned spherical-codes.org baselines (81 v1.0.1 codes vs. 2026-12-09 SHA-256 03550a3bc54fe29bd1074b53f2453d67f3bb9cdbaeaea30a617a57d22abd431b; 11 v1.1.0 codes vs. 2026-12-11 SHA-256 85a655d4dc40e2a31840350d690d64bb1e2a20940cbf3f44f3d61808fc0aa889; 13 new v1.2.0 records including four generalized kissing number K(d, p/q) breakthroughs and exact 3/7 at (14, 606) vs. live 2026-12-14 SHA-256 e4f28935193622a0c1411b5eba29eafbaedbb17a599c1bdfa2aa101bd198dc23), plus 63 additional non-redundant tier-2 archival codes (168 non-redundant total). Every KKT upload-ready code is certified by a standalone Init-only Pure-Nat Lean 4.36.0 positive witness certificate and a companion 1-ULP tight negative soundness gate (210 Lean 4.36.0 proofs total, zero sorryAx, zero native_decide, zero Classical.choice), together with a zero-dependency exact rational Python verifier, negative-control tests, and SHA256SUMS.txt. Coordinates, tables, and formal certificates are dedicated to the public domain under CC0-1.0; verification scripts are MIT-licensed.",
+  "title": "Improved Spherical Codes Across 17 Dimensions: 105 KKT Records, GEO-06 World Records, and Pure-Init Lean 4.36.0 Fibered LP Duality",
+  "version": "1.3.0",
+  "publication_date": "2026-12-30",
+  "description": "Archival v1.3.0 public-domain (CC0-1.0) dataset and machine-checked Pure-Init Lean 4.36.0 formalization adding two GEO-06 certified world records — generalized kissing number K(14, 3/10) >= 192 (prior 191; exact ceil12 0.299477022614 vs. 2026-12-28 spherical-codes.org monotone envelope 0.300058634650, scale_m = 20000, 18,336 pairs, Arb 100-digit ball) and spherical packing (11, 302) (exact ceil12 0.455292152500 vs. live monotone envelope (11, 307) 0.455573664817, scale_m = 100000, 45,451 pairs, Arb 100-digit ball) plus 3 Wave-2 HOLD cells — and a Pure-Init Lean 4.36.0 formalization of Fibered LP duality for fibered sphere packings (arXiv:2607.25254; 20 public theorems <= {propext}, 64 deterministic golden vectors with 0.0 exact-rational drift, 3 TempDir mutants, and 3 failing Lean negative controls), built atop the 105 KKT-optimal upload-ready spherical codes across 17 dimensions (D = 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 24, 25, 26, 31; v1.0.1–v1.2.0) and 63 non-redundant tier-2 archival codes. The full Lean 4.36.0 suite comprises 222 Lean files (112 positive + 110 negative controls, 1,798 positive theorems, and 38 Palomar 5-kernel theorems verified across leanchecker-paranoid, nanoda_bin, con-leche, con-ron, and lean-kernel-challenge; zero sorryAx, zero native_decide, zero Classical.choice), together with zero-dependency exact rational Python verification and LF-normalized SHA256SUMS.txt. Coordinates, tables, and formal certificates are dedicated to the public domain under CC0-1.0; verification scripts are MIT-licensed.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "CC0-1.0",
@@ -17,7 +19,8 @@
     "Tammes problem",
     "Lean 4",
     "formal verification",
-    "KKT optimality"
+    "KKT optimality",
+    "fibered LP duality"
   ],
   "related_identifiers": [
     {
@@ -27,6 +30,11 @@
     },
     {
       "identifier": "https://hdl.handle.net/1721.1/153543",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.25254",
       "relation": "references",
       "scheme": "url"
     },
